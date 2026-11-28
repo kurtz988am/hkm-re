@@ -1,0 +1,12 @@
+# beirut's sky (written by content/stage_wide.py; build.py sky_block, src/sky.i)
+# step ROW COLOUR: colour 0 (12-bit) from that screen row; end ROW: black again from there
+step 0 6cf
+end 72
+# colours C1 C2 C3: the clouds' (the sprites' colours 1-3)
+colours 444 666 999
+# cloud PICTURE ROW X SPEED DRIFT: cloud_PICTURE.png, its top row, x in the 512-px sky, speed
+# (eighths of the camera's), drift (1/16 px a frame)
+# plume ROW X: plume.png (its bands) textured by plume_tex.png, its top row on the screen,
+# its left column in the picture (it moves with the scenery: src/wide.i std_bands)
+plume 2 330
+plume 6 96

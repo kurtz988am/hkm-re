@@ -1,0 +1,8 @@
+# remix: NAME LOOP_START LOOP_LENGTH (content/finished.py)
+chord 4 254
+chug 0 2
+open 0 2
+kick 0 2
+snare 0 2
+metal 0 2
+glead 4 112

@@ -1,0 +1,48 @@
+# Story mode: before each fight, Kwon and the enemy exchange words on the pre-fight screen, above the
+# fighters, one character at a time. Edit freely; the build checks and converts it (content/quotes.py).
+#
+# One section per enemy, [NAME], in game order. Each line is "SPEAKER: text", SPEAKER being KWON or
+# that enemy, in the order they speak: either may go first, and more than two lines are allowed while
+# they fit. The build wraps each line (38 characters, the speaker's name first) and fails beyond 4
+# screen lines in all, or where a line would run over a fighter's head (tall ones reach line 3). Characters available: letters, digits, space and   ! ' , - . / : ; < = > ?
+# (no double quote; lowercase becomes capitals). Lines starting with # are comments.
+
+[IGOR]
+kwon: The bill says the Human Killing Machine fights here. Where?
+igor: How dare you! We are all disciplined Red Army soldiers here.
+
+[SHEPSKI]
+shepski: Grrrr... woof! Sausage? WOOF! Grrr... human!
+kwon: Easy, boy. I have no quarrel with you.
+
+[MARIA]
+kwon: Step aside please. I do not wish to hurt a woman.
+maria: Says the man who just kicked a poor dog!
+
+[HELGA]
+helga: Nobody hurts my girls, buster. Nobody.
+kwon: Just tell me what fights were booked here.
+
+[MIGUEL]
+kwon: Helga says a fight was booked at this bullring.
+miguel: They sent me a fraud for a fighter. Are you another one?
+
+[BRUTUS]
+brutus: Snort! Glove... MMMOOO... RED! Hrrmph!
+kwon: Miguel, when I'm done with him, you'll answer for this too!
+
+[HANS]
+hans: Franz has had enough trouble. Turn around, Korean.
+kwon: I only want to talk to him. You first, it seems.
+
+[FRANZ]
+franz: Hallo! Eisbock oder Pilsner? I have both and then some!
+kwon: Tell me where your Arab friend is. Then go back to your booze.
+
+[SAGAN]
+kwon: I know you book fights to draw Merkeva out. Take me to him.
+sagan: You lost to him once. Prove it was only his lucky shot.
+
+[MERKEVA]
+merkeva: A fair fight, sportsman? In my trade, that's just bad planning.
+kwon: Fire away, soldier.

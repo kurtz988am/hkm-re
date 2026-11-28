@@ -1,0 +1,238 @@
+# Hit-box corrections (model/boxes.py derives the rest from the frames; build/boxes/*.png shows them).
+# One section per fighter, [NAME]; then lines "FRAME body|attack X0 X1 Y0 Y1" (replacing the derived
+# box; "remaster FRAME ...": the remaster's boxes only, its own gameplay; after the others)
+# box), "FRAME attack -" / "FRAME body -" (no attack / body box) or "FRAME body+ X0 X1 Y0 Y1" (one more body box, shrunk to
+# the frame's pixels inside it; "body*": used as given). "all trim-top N": every derived body box N pixels lower at the top. Facing right, in pixels: x from the fighter's back edge, y from the feet (negative = up).
+# Lines starting with # are comments.
+
+[KWON]
+# the remaster (user 2026-11-10, kwon.i): his new pictures' blows (the striking limb's front 14 px, its rows)
+remaster 17 attack 48 92 -70 -52        # the back kick: the leg, hip to heel (user: the heel alone missed in close)
+remaster 24 attack 44 94 -48 -33        # the jumping back kick: the leg, hip to heel (user: missed in close, in a
+                                        # forward jump)
+remaster 28 attack 81 95 -63 -54        # the reverse punch: the glove
+remaster 29 attack 52 64 -73 -61        # the elbow strike: the elbow, at head height
+remaster 27 attack 69 83 -73 -55        # the push kick: the sole
+remaster 20 attack 38 52 -102 -62       # the axe kick raised: the leg going up (its first hit)
+remaster 21 attack 55 69 -43 -28        # the axe kick coming down: the heel (its second)
+remaster 25 attack -                    # the 360's first half: turned, no blow
+remaster 26 attack 52 104 -45 -26       # the 360's roundhouse: the leg, hip to instep
+
+[IGOR]
+all trim-top 6              # the hat (not the forehead)
+# high kick and punch share one picture for now (new frames to come)
+10 attack 44 58 -62 -46     # high kick: the knee (a very close move; may push back later)
+14 attack 46 60 -90 -70     # punch: the upper barrel (the tip alone passed over Hans and Sagan: box_audit)
+# the hand holding the rifle (not the barrel beyond it), where the body box stops short of it
+0  body+ 46 57 -76 -62
+1  body+ 46 57 -76 -62
+2  body+ 46 57 -76 -62
+3  body+ 46 57 -76 -62
+15 body+ 46 57 -76 -62
+16 body+ 46 57 -76 -62
+# the remaster: jumping on his crouch (no hand box above it), his jump attack his knee (frame 10's)
+remaster 0 body+ -
+remaster 1 body+ -
+remaster 2 body+ -
+remaster 3 body+ -
+remaster 2 attack 44 58 -62 -46
+remaster 3 attack 44 58 -62 -46
+# crouch punch / sweep (one picture): the hand on the rifle, up to where Kwon's punch passes
+4  body* 61 76 -62 -45
+5  body* 61 76 -62 -45
+5  attack 66 80 -52 -35     # the sweep reaches to the frame's edge (user; a longer sweep frame to come)
+# the remaster's pictures (user 2026-10-31: Sambo and the rifle; content/frames.txt): his flying knee (2, 3:
+# the raised knee and shin), the long sweep (5: the stock, 19-30 px up; the fists his body, not the old
+# picture's hand), the rifle-butt strike (10: the stock at chest height), the headbutt (20: his hat and
+# brow), the flying scissor (17: both boots, waist to ankles: it takes him down; 22, 23 are the walk's)
+remaster 2  attack 48 62 -58 -40
+remaster 3  attack 48 62 -58 -40
+remaster 5  body* -
+remaster 5  body+ 66 98 -34 -22
+remaster 5  attack 104 128 -30 -19     # (user 2026-11-01: the sweep 128 wide, Maria's crouching kick's width)
+remaster 10 attack 78 91 -66 -55
+remaster 20 attack 68 80 -76 -60
+remaster 17 attack 86 116 -50 -4
+
+[SHEPSKI]
+4  attack 80 90 -32 -22     # crouch punch (a lunge): the front paws
+10 attack 52 64 -71 -61     # front paws, beyond the nose
+14 attack 52 64 -71 -61
+# the remaster (user 2026-10-29: his rearing hardly ever hit): the paws' reach and height as they come
+# down on the opponent (the picture unchanged), past the snout's front and down to the chest
+remaster 10 attack 52 74 -75 -45
+remaster 14 attack 97 109 -32 -24  # (the remaster: his punch, the one-pawed claw; redrawn 2026-11-12)
+# his own pictures (remaster, content/frames.txt): the jaws of the flying bite (his jump attack), of
+# the dash-bite (his sweep: low, a little up), of the leaping bite (with the claws) and of the latch (a
+# special to come)
+remaster 2  attack 90 108 -41 -25  # (redrawn 2026-11-12: the jaws 4 px further, as the first
+                                  # round's hand-set boxes against their pictures)
+remaster 3  attack 90 108 -41 -25
+remaster 5  attack 97 111 -29 -13
+remaster 19 attack 82 105 -61 -36
+remaster 20 attack 56 69 -48 -40
+remaster 18 attack 107 120 -22 -8   # his lunge-bite's jaws (user 2026-11-12: forward + fire, low)
+remaster 29 attack 98 112 -17 -6  # his counter-bite's jaws (user 2026-11-12: at the ankles; his bark, 30: none,
+                                  # shepski.i sh_bark its reach)
+# his run under the legs (shepski.i sh_under, 2026-11-12): his strides with no body, so neither is pushed
+# (engine.i bx_settle) and no blow lands on him while he passes
+remaster 31 body -                # his frame 31: his ride on Brutus's back (shepski.i sh_ride): no box
+remaster 26 body -
+remaster 27 body -
+# his walk (user 2026-11-13: 6, the stance, 23, the stance): the stance's boxes through it (23's stride
+# derived from its back paw, 7 px further back; 22, the stance's picture, without its head box)
+remaster 22 body 11 74 -52 0
+remaster 22 body+ 74 80 -43 -34
+remaster 23 body 11 74 -51 0
+remaster 23 body+ 74 80 -43 -34
+# the snout, where the body box stops short of it
+0  body+ 74 84 -46 -34
+1  body+ 74 84 -46 -34
+2  body+ 74 84 -46 -34
+3  body+ 74 84 -46 -34
+5  body+ 74 84 -46 -34
+9  body+ 74 84 -46 -34
+11 body+ 74 84 -46 -34
+12 body+ 74 84 -46 -34
+13 body+ 74 84 -46 -34
+15 body+ 74 84 -46 -34
+16 body+ 74 84 -46 -34
+17 body+ 74 84 -46 -34
+6  body+ 74 84 -47 -35
+8  body+ 84 92 -14 -2
+
+[MARIA]
+all trim-top 5              # the hair
+# crouch punch: the knee (the body box widened) and the hand
+4  body 17 58 -56 0
+4  body+ 51 63 -54 -43
+# guard (one picture for these frames): the boot tip
+3  body+ 43 46 -5 0
+5  body+ 43 46 -5 0
+11 body+ 43 46 -5 0
+13 body+ 43 46 -5 0
+15 body+ 43 46 -5 0
+16 body+ 43 46 -5 0
+17 body+ 43 46 -5 0
+# the remaster (her makeover, content/frames.txt): Tiertex's corrections above off (her new pictures' own
+# derived boxes), her specials' attack boxes: the backfist's fist and forearm (17: aimed down,
+# user: Brutus's back), the hip check's hip (20)
+remaster 4  body 4 42 -54 0
+remaster 4  body+ -
+remaster 3  body+ -
+remaster 5  body+ -
+remaster 11 body+ -
+remaster 13 body+ -
+remaster 15 body+ -
+remaster 16 body+ -
+remaster 17 body+ -
+remaster 17 attack 50 64 -61 -50
+remaster 20 attack 44 61 -52 -30
+
+[HELGA]
+all trim-top 10             # the hair (not the forehead)
+# the remaster: her flying knee (her jump attack, frames 2, 3: the knee guard's picture): the whole raised
+# leg, knee to boot (user: her short jump's and no spin's compensation)
+remaster 2  attack 40 57 -65 -29
+# her straight jump's attack the air stomp (user 2026-11-10; frame 3, air_stomp.png): the boot's sole, under her,
+# and onto the foot before her (user 2026-11-11: her jump low)
+remaster 3  attack 30 54 -14 0
+# her new moves (user 2026-11-10; frames.txt): the foot sweep's boot (24), the hammer blow's clasped fists (27);
+# (user 2026-11-17: "Helga's sweep misses when she is very close": the box was the boot alone, 88-104, and her
+# body's ends at 52: a body standing against her, under 36 px wide at the floor, was in the gap. The whole
+# leg now, from her body's front edge)
+remaster 24 attack 52 104 -12 0
+remaster 5  attack 52 104 -12 0
+remaster 27 attack 68 80 -51 -41
+# her kick ($A: the kick's picture): the boot, at head height
+remaster 10 attack 70 91 -74 -56
+remaster 21 body 0 16 -3 0         # (the chain's picture, never shown as her: a box the tools accept)
+# her punches (user 2026-10-30: extended): the remade punch's fist rode high (65-74 px up: over Brutus's
+# back, 64); the box takes in the fist's sweep down to 60. The crouching punch upright again (user 2026-11-10: the
+# makeover's, the fist 51-59 px up, 73 out). The crouching punch redrawn (user: low enough
+# for a standing Shepski, 52 px, its reach kept): the fist, 24-33 px up, 75 out.
+remaster 14 attack 60 73 -76 -60
+remaster 4  attack 62 73 -60 -50
+
+[HANS]
+all trim-top 6              # the hair
+# the remaster's pictures (user 2026-11-06; content/frames.txt): the elbow drop (2, 3: his whole body falling on
+# its side, the elbow the blow, under his chin at the front: model, 72-106 px x 20 won him 96%), the shoulder ram (5: the shoulder and
+# the head at the front, waist height; his body as low as the picture: the high blows pass over), the belch
+# (17: no attack picture of its own: the cloud before his mouth, close, face height); the grab (20) and the
+# bridge (21) hit nothing themselves (hans.i: the throw)
+remaster 2  body* 1 88 -30 -2
+remaster 2  attack 84 104 -12 0
+remaster 3  body* 1 88 -30 -2       # (user 2026-11-13: the roll into the drop, twist.png, a cosmetic frame: frame 2's
+remaster 3  attack 84 104 -12 0     # boxes kept, as when 3 was 2's picture; its fist placed at the elbow's box)
+remaster 5  attack 70 92 -58 -30
+remaster 17 attack 50 76 -86 -62
+
+[FRANZ]
+4  attack 63 72 -40 -35     # crouch punch: one pixel taller, up to the top of the hand
+# the forearm (and in the crouch punch the knee), where the body box stops short of them
+4  body+ 55 63 -44 -19
+14 body+ 56 63 -85 -75
+# the remaster's pictures (user 2026-11-02; content/frames.txt): the towel snap (14: its derived box, the towel to
+# its tip), the wallet (10: the wallet at its chain's end), the tray smack (20: the tray swung at head height);
+# his throws' pictures hit nothing themselves (the keg roll, 5; the pointing arm, 3: the thrown one does,
+# franz.i fz_fly)
+remaster 3  attack -
+remaster 5  attack -
+remaster 20 attack 57 84 -90 -60      # (cut at 0.95: user, Tiertex's proportions)
+
+[BRUTUS]
+# the remaster (user 2026-11-10, brutus.i): his new pictures' blows
+remaster 20 attack 104 127 -38 -30      # the charge's first stride: the horns
+remaster 21 attack 106 127 -36 -27      # the second: the horns
+remaster 24 attack 88 111 -78 -58       # the horn hook: the horns, swung up
+remaster 25 attack 108 130 -26 -11      # the horn toss, scooping: the horns, low
+remaster 26 attack -                    # the toss's fling: its follow-through, no blow
+remaster 27 attack 78 98 -10 0          # the stomp: the hoof on the ground
+
+[MIGUEL]
+# the elbow behind him, where the body box stops short of it (the sword and the cape stay out)
+0  body+ 0 6 -78 -63
+1  body+ 0 6 -78 -63
+2  body+ 0 5 -75 -63
+7  body+ 0 11 -72 -58
+9  body+ 6 12 -76 -67
+# his lunge in the remaster (his redraw, 2026-11-16): the redraw holds his arm at his shoulder, so the blade slopes
+# down steeper to its tip's old place; derived, its box would be 19 rows tall (-55 to -37; Tiertex's shallower
+# blade gave 8), worth 10 points to him in the model (55.6%, 44.8% before). The blade's last third, as it was:
+remaster 10 attack 46 92 -44 -37
+
+[SAGAN]
+# the remaster (user 2026-11-04, sagan.i): the rising knife-hand (frame 4's picture, shown as 17: its edge,
+# up and forward), the slide (5: the sole, at the shins), the overhead's blow (23: the knife-hand
+# coming down, at a crouching guard's head); its wind-up (20) none
+remaster 4  attack 55 70 -76 -52
+remaster 17 attack 55 70 -76 -52
+remaster 5  attack 72 128 -23 -10        # (the whole shin and foot, user 2026-11-06: in close, past the sole's
+                                          # 113-128, it slid under the other unharmed)
+remaster 23 attack 76 91 -50 -35
+remaster 20 attack -
+remaster 3  attack -          # (his run's second stride: the jump kick's box, which he has none of)
+
+[MERKEVA]
+# the front boot, where the body box stops short of it (Kwon's sweeps)
+0  body+ 50 66 -11 0
+1  body+ 50 66 -11 0
+2  body+ 50 66 -11 0
+3  body+ 50 66 -11 0
+4  body+ 50 66 -11 0
+5  body+ 50 66 -11 0
+9  body+ 50 66 -11 0
+11 body+ 50 66 -11 0
+12 body+ 50 66 -11 0
+13 body+ 50 66 -11 0
+15 body+ 50 66 -11 0
+16 body+ 50 66 -11 0
+17 body+ 50 66 -11 0
+6  body+ 54 74 -16 -2
+14 body+ 56 76 -16 -2
+# the remaster's pictures (user 2026-11-06; content/frames.txt): the jumping knee (3: the knee and his hands
+# reaching, out to their tips and up to his face; user 2026-11-07, its reach), the headbutt (17: his bald
+# head); the flying tackle's (2) derived: his arms and fists
+remaster 3  attack 56 77 -100 -58
+remaster 17 attack 74 90 -82 -60

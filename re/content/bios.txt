@@ -1,0 +1,163 @@
+# Character bios for the attract mode (enhanced). Edit freely; the build checks and converts it.
+#
+# Format: one section per character, in game order, starting with [NAME].
+#   stat lines  "label: value", shown beside the sprite: at most 22 characters each, up to 4 lines
+#   text        the bio, after a line "text:"; written as prose, the build word-wraps it to
+#               38 characters per line, at most 8 lines
+#   pause       optional, "pause: 0.8": seconds en garde before the win pose (default 0.5)
+#   anim        optional, replaces the animation the build chooses: frame numbers in hex, each with
+#               an optional time in seconds, e.g. "anim: 6 f e f 6 f a f/0.8 9" (the last one is
+#               held to the end of the page; 6 walk, f guard, e punch, a high kick, 4 crouching
+#               punch, 5 sweep, 9 win)
+#   remaster anim  optional, the same for the remaster's page (its frames: 10 on are new moves'), where it
+#               differs (user 2026-11-14: each one's signature moves, one walk)
+# Lowercase is fine (the game font only has capitals; the build converts). Characters available:
+# letters, digits, space and  ! ' , - . / : ; < = > ?   (no double quote).
+# Lines starting with # are comments.
+
+[KWON]
+remaster anim: 6 f 1c f 1d f 11 f 9
+# (hard punch, elbow, back kick; user 2026-11-14)
+age: 31
+height: 1.78 m
+from: incheon, korea
+job: martial arts teacher
+style: taekwondo
+text:
+Nicknamed the Human Killing Machine in his championship years, for what he did with bare
+hands and feet. Then Merkeva, a rogue commando, beat him with a rocket launcher: unprepared, the judges
+found no rule against it. The press saw HKM stencilled on the tube and handed him the name.
+Kwon wants only his rematch. When the name turns up on a fight bill in Moscow, he goes looking.
+
+[IGOR]
+remaster anim: 6 f 14 f a f 15 f 9
+# (headbutt, rifle butt, hip throw; user 2026-11-14)
+age: 40
+height: 1.90 m
+from: moscow, ussr
+job: red army sergeant
+style: combat sambo
+text:
+Known as Igor the Fearless, he guards Red Square with a rifle he has never fired - rumour has it the state won't pay for the ammunition.
+Off duty, he throws his meagre earnings away on the barracks' illegal fight nights.
+Still, nobody crosses his square without his say-so.
+
+[SHEPSKI]
+remaster anim: 6 f 1e f e f 15 5 f 12 f 9
+# (bark, claw, run and dash bite, lunge; user 2026-11-14)
+age: 42 in dog years
+height: 0.65 m
+from: kalmykia, ussr
+job: Igor's personal guard
+style: his bloodlust
+text:
+Originally trained as an anti-tank dog, where he learned to carry bombs to armoured vehicles,
+Shepski was assigned to Igor after rumours started circulating that he had rabies - the dog, that is.
+What made this a good fit for Igor is anyone's guess.
+
+[MARIA]
+remaster anim: 6 f a f 11 f 14 f 15
+# (high kick, backfist, hip check, kiss; user 2026-11-14)
+age: 26
+height: 1.70 m
+from: amsterdam, the netherlands
+job: lady of the night
+style: kickboxing
+text:
+Dutch kickboxing champion three years running,
+Maria soon realised she could make more money in the seedy De Wallen where she had
+started, than as a sportswoman. Her boss Helga semi-affectionately refers to her
+as Marije.
+
+She is a member of PETA, yet takes 'equal treatment' to mean she can kick animals
+the same way she kicks men.
+
+[HELGA]
+remaster anim: 6 f e 14 f 12 a f 1a 1b f 9
+# (the chain cast and pulled, knee up and kick, the hammer blow; user 2026-11-14)
+age: 38
+height: 1.85 m without heels
+from: zaandam, the netherlands
+job: S-M dominatrix
+style: street fighting
+text:
+Runs the toughest nachtclub on the canals and settles every dispute personally.
+Believed to have taken the club over after the previous owner compared her to a man: he wasn't seen since.
+Maria works for her. Nobody beats Maria in her club, but nobody beats Helga anywhere.
+
+[MIGUEL]
+remaster anim: 6 f 12 f a f 14 f 9
+# (parry, lunge, dodge; user 2026-11-14)
+age: 29
+height: 1.77 m
+from: barcelona, spain
+job: matador
+style: Verdadera Destreza
+text:
+Has faced four hundred bulls and never lost. He takes part in fight nights at his bullring to beat the
+cultural stereotype of matadores being unable to put up a real fight. When asked to relinquish
+his trusted sword, Miguel insisted on using a practice foil, or 'estoque simulado', instead.
+
+[BRUTUS]
+remaster anim: 6 f 19 1a f 14 15 f 18 f 1b f 9
+# (horn toss, charge, horn hook, stomp; user 2026-11-14)
+age: 6
+weight: 600 kg
+from: girona, spain
+job: fighting bull
+style: being royally pissed
+text:
+The would-be 401st bull Miguel was supposed to fight, until his owner inexplicably kept him
+for the fight nights instead. He sees red, and everything else too.
+
+[HANS]
+remaster anim: 6 f a f 14 18 15 f e f 11 f 9
+# (kick; grab, lift, bridge; punch; belch; user 2026-11-14)
+age: 38
+height: 1.82 m
+from: bavaria, west germany
+job: rumoured adult star
+style: Ringen
+text:
+Nicknamed the Awesome Titan for merits that may or may not be related to his alleged role in certain films. 
+Hans instead claims he lives on a farm and lifts tractors for fun - what he lifts them with is itself the subject of much speculation.
+
+[FRANZ]
+remaster anim: 6 f 14 f 11 f a f 9
+# (tray smack, stein lob, wallet; user 2026-11-14)
+age: 44
+height: 1.88 m
+from: rhein valley, west germany
+job: beer hall waiter
+style: drunken - not the Chinese style
+text:
+Carries twelve full steins at once, even when drunk, which is most of the time. Nobody at the
+beer hall seems to know what Franz did before taking a job there, but they did notice he
+suffers from PTSD and haphephobia: he does his best to avoid touching others, even when in a fight.
+
+[SAGAN]
+remaster anim: 6 f a f 15 3 f 14 17 f 9
+# (high kick, dash, the overhead in two; user 2026-11-14)
+age: 32
+height: 1.68 m
+from: beirut, lebanon
+job: guerrilla fighter
+style: karate, Tahtib
+text:
+Originally enlisted as a resistance fighter, Sagan was being trained to become a suicide bomber, until
+he started making money in the fight nights and having too much to live for. He has fought Merkeva
+several times; neither party ever quite finished the job.
+
+[MERKEVA]
+remaster anim: 6 f e f a f 11 f 14 15 f 9
+# (punch, kick, headbutt, aim and fire; user 2026-11-14)
+age: 35
+height: 2.03 m
+from: haifa, israel
+job: former IDF commando
+style: Krav Maga for urban warfare
+text:
+The army-trained Merkeva is believed to have joined IDF unit 218, only to have gone rogue and
+slipped solo into the Beirut underworld. Calling a sportsman 'the Human Killing Machine' struck
+him as an insult to real ones like him, so he settled it with a rocket launcher. The papers gave him
+the name. He never asked for it; he never corrected them either.

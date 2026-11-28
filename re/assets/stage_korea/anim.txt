@@ -1,0 +1,4 @@
+# Korea: a gust blows dust across the ground now and then (user 2026-11-16). DRAFT 1,
+# content/stage_anim_drafts.py: a rider (stage_anim.i sa_ride) of four frames, left to right; the
+# frames in anim/ are the user's to touch up (colour 0 clear).
+rider 157 -48 480 48 900 6 250 right anim/dust_0.png anim/dust_1.png anim/dust_2.png anim/dust_3.png

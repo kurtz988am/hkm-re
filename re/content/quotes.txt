@@ -1,0 +1,70 @@
+# Win quotes (Gauntlet and Versus): after each fight, both fighters on the stage, the winner celebrating
+# and the loser on the floor, the quote above the winner one character at a time.
+# Edit freely; the build checks and converts it (content/quotes.py).
+#
+# One section per character, [NAME], in game order. "win:" is the quote against anyone; "win vs NAME:"
+# the one against that character only (it comes first). A quote may run on over several lines here.
+# The build word-wraps it (22 characters a line) and fails beyond 4 lines. Characters available:
+# letters, digits, space and   ! ' , - . / : ; < = > ?   (no double quote; lowercase becomes capitals)
+# Lines starting with # are comments.
+
+[KWON]
+win: A name is earned on the mat, not printed on a fight bill. Train harder.
+win vs MARIA: Why do you Westerners insist on perverting our noble martial arts like that?
+win vs MERKEVA: The mat has rules, soldier. They are there to protect you from the likes of me.
+
+[IGOR]
+win: Every town has its Red Square, and nobody crosses it without my say-so!
+win vs SHEPSKI: Months of military dog training thrown away. Now sit!
+win vs BRUTUS: Soviet bear beats bull. Serves you right for hating red!
+
+[SHEPSKI]
+win: Woof woof, human. Grrrrr... STUPID! Woof!
+win vs IGOR: Woof! Grrr... master. Woof woof! STUPID!
+win vs BRUTUS: Woof! You no big dog. Grrr... STUPID! Woof!
+
+[MARIA]
+win: You lasted longer than most, darling - but not where it matters.
+win vs KWON: Taekwondo is a noble style, but kickboxing has since evolved, sweetie.
+win vs SHEPSKI: Having to do this to a pooch breaks my heart. What did you attack me for?
+win vs HELGA: You taught me everything, mistress. Except how to lose.
+win vs BRUTUS: Why did you make me do that? I love all animal species, you know!
+
+[HELGA]
+win: Men usually pay me to punish and humiliate them - this one's on the house.
+win vs SHEPSKI: I've taught so many men discipline, that I can certainly teach an unruly dog.
+win vs MARIA: No hard feelings, Marije. You get back to work now, and all is forgiven.
+win vs HANS: I've spared your most precious parts - you may come perform at my club anytime.
+
+[MIGUEL]
+win: So much for matadores not being good fighters, eh? Ole!
+win vs BRUTUS: Thank your owner on my behalf for letting me fight you, toro.
+
+[BRUTUS]
+win: Snort... MMMOOO! Red! Hrrmph... more red! MOOO!
+win vs IGOR: Snort... red square... MINE! Hrrmph!
+win vs HELGA: MOOO! Snort... red dress... MINE! Hrrmph!
+win vs MIGUEL: MOOO! Snort... red cape... MINE! Hrrmph!
+
+[HANS]
+win: Ja, ja. I lift tractors heavier than you. With what? None of your business.
+win vs SHEPSKI: Leave that stupid master and come to the free Germany. You'll love it here.
+win vs MARIA: I have... wrestled women like you before, in some of my movies. Ha ha!
+
+[FRANZ]
+win: Did you even touch me earlier? If so, I'm going to need at least four showers. Hic!
+win vs HANS: Hic! Sorry, mein Freund... the tractor slipped. Prost!
+win vs SAGAN: Hey, aren't you that guy who didn't drink? You don't know what you're missing.
+
+[SAGAN]
+win: In Beirut you learn to get up again. You never had to: that's what beat you.
+win vs MARIA: Your scant attire failed to protect you, lavish woman.
+win vs FRANZ: You've lost your edge, old friend. You're welcome to come train with me.
+win vs MERKEVA: This time I finished the job. Beirut sleeps better tonight.
+
+[MERKEVA]
+win: Say my name! for the Human Killing Machine has a new one now.
+win vs KWON: A fair fight is a failure of planning, sportsman. I planned.
+win vs SHEPSKI: To be the Human Killing Machine, it takes a human first. Not an animal.
+win vs BRUTUS: To be the Human Killing Machine, it takes a human first. Not an animal.
+win vs SAGAN: Your mistake is to think of this as a fight between nations. It's just you and me.

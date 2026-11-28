@@ -1,0 +1,14 @@
+# Credits page of the attract mode (enhanced), after the disclaimer: as disclaimer.txt (at most 11
+# lines of 32 characters, centred; no apostrophe). The updates take no credit (user).
+human killing machine
+
+original game developed
+by tiertex ltd. for
+go! media holdings ltd.
+in 1988.
+# Kwon's stage (step 6f): on the remaster's disk only, so on its page only ("remaster:" lines).
+remaster:
+remaster:korean stage based on a
+remaster:photo by ssnm1015,
+remaster:wikimedia commons,
+remaster:cc by-sa 4.0

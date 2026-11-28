@@ -1,0 +1,40 @@
+# The fighters' near legs (content/legs.py; user 2026-11-12: Shepski's run under the legs, shepski.i sh_legs):
+# "FRAME X0 X1 TOP": the near leg's columns (px from the picture's left edge, facing right; X1 not included)
+# from row TOP (from the picture's top) down. The humans' from legs.py suggest (the back leg, the bottom 30
+# rows); Brutus's by hand (two each: his near hooves, the outlined, lower ones; standing, each pair as one).
+[KWON]
+6     0  23  54
+15    0  23  55
+[IGOR]
+6     0  22  64
+15    2  24  64
+[MARIA]
+6     8  27  59
+15    5  22  59
+22    0  23  58
+23    5  22  59
+[HELGA]
+6     0  31  65
+15    4  23  65
+22    0  19  65
+23    0  31  65
+[MIGUEL]
+6    12  28  62
+15   19  35  63
+[HANS]
+6     0  23  54
+15    0  30  54
+[FRANZ]
+6    10  33  66
+15   10  33  65
+[SAGAN]
+6     0  28  50
+15    0  28  50
+[BRUTUS]
+6   10  22  37
+6   62  73  41
+15  10  28  36
+15  58  74  41
+[MERKEVA]
+6     0  25  81
+15    0  29  79

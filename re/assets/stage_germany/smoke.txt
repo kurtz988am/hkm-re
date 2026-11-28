@@ -1,0 +1,4 @@
+# Germany: the inn's chimney smoke (written by content/chimney.py; build.py sky_block, src/sky.i;
+# user 2026-11-16). plume ROW X: plume.png (its bands) textured by plume_tex.png, its top row on the
+# screen, its left column in the picture (it moves with the scenery). Delete this file to take it out.
+plume 9 186

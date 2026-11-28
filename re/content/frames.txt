@@ -1,0 +1,485 @@
+# The remaster's new frames (step 7, docs/step7_design.md), by character: content/frames.py places them
+# on a copy of the character's sheet and extends its frame table (frames 0-23; 18 on are new).
+#   FRAME FILE.png [y N]   a new picture (assets/frames_new/NAME/FILE.png: indexed, the sheet's palette,
+#                          colour 0 the background, a multiple of 16 wide; y: rows from the feet to its
+#                          bottom, as the frame's y offset; negative: its bottom below the feet)
+#   FRAME = OTHER          the picture of another of its frames (no memory: the same block)
+#   ... from F [mirror] at X Y   (after a new picture, one or more) the picture keeps parts of Tiertex's frame F
+#                          pixel for pixel, the frame's top left at (X, Y) in it (mirrored first: mirror): this
+#                          tree keeps FILE.png, the release ships FILE.patch.png (content/frame_patch.py from
+#                          make, at export; from find: the clauses), content/frames.py paints it on the frames
+#                          cut from the sheet when FILE.png is not there (2026-11-28, release/inventory.py's
+#                          overlay test)
+#   ... from cue WORD fill F outline O at X Y   likewise a word in Tiertex's hit-cue lettering (assets/kit/fx/
+#                          cue_words.py WORDS, made from the fx sheet), its fill colour F, its outline O, its
+#                          box's top left at (X, Y)
+# The engine's frames: 0 jumping straight, 1 with 0 jumping forward / back (alternating: a roll), 2 and 3
+# the jump kicks, 4 crouching punch, 5 sweep, 6 walk, 7 reeling, 8 down, 9 winning, $A high kick, $B-$D
+# crouching, $E punch, $F the stance, 18 the standing block (blocks.i; none: the stance). A character can
+# jump when frame 0 has a picture of its own.
+# Blocks (frame 18): first drafts from each one's stance (block.png), to be refined by hand: leaning back,
+# the front fist raised to the face (Kwon, Merkeva), the cape raised (Miguel), a lean only
+# where a redraw is wanted (Igor: the rifle held up; Franz: his free hand up; Maria, Helga: an arm up;
+# Sagan: his guard is up).
+# Shepski does not block (user).
+
+[KWON]
+# his new face (user 2026-11-12: his stance's edit, assets/frames_edit/kwon/f15.png, carried by content/frame_patch.py
+# carry to every frame with Tiertex's same head; the patches only the changed pixels, painted over the sheet's own)
+0  f00.patch.png over
+1  f01.patch.png over                # (his somersault: the stance's head upside down, carry --turn rot180)
+2  f02.patch.png over
+4  f04.patch.png over
+5  f05.patch.png over
+6  f06.patch.png over
+7  f07.patch.png over                # (his fall: the head the user's, from a redrawn reel at Tiertex's scale)
+8  f08.patch.png over                # (lying: likewise, from a redrawn lying pose)
+9  f09.patch.png over
+10 f10.patch.png over
+11 f11.patch.png over
+12 f12.patch.png over
+13 f13.patch.png over
+14 f14.patch.png over
+15 f15.patch.png over
+# Tiertex's pictures kept (user 2026-11-09: the hero's set); the new ones redrawn (his stance
+# redrawn, each move from it; cut at 0.478 by content/cut_figs.py, the back
+# kick and the reverse punch at 0.44: user, smaller), to be
+# touched up by the user (the face at 1x, the lettering): the blocks (the Taekwondo way, user: not his old
+# ones, too like Tiertex's), the back kick (dwit chagi), the axe kick's two pictures (naeryeo chagi), the
+# jumping back kick, the 360 kick's two (a turned half and the roundhouse), the push kick (mireo chagi), the
+# reverse punch (baro jireugi), the elbow strike (dollyeo palkup chigi). All GAMEPLAY ENHANCED's (user).
+# The rare ones nomirror (user: memory; pack.i mir_pick, the extra RAM's mirror cache), Tiertex's rare ones too
+# (their pictures as they are: the crouching punch, the sweep, the reel, down, the win, the crouch's two
+# others): Kwon mostly faces right.
+4 nomirror
+5 nomirror
+7 nomirror
+8 nomirror
+9 nomirror
+12 nomirror
+13 nomirror
+18 block.png nomirror from 9 at 1 -12 from 6 at 2 -2
+19 crouch_block.png nomirror
+17 back_kick.png nomirror
+20 axe_up.png nomirror
+21 axe_down.png nomirror
+24 jump_back.png nomirror
+25 spin_a.png nomirror
+26 spin_b.png nomirror
+27 push_kick.png nomirror
+28 punch.png nomirror from 2 at -9 13
+29 elbow.png nomirror
+
+[IGOR]
+# Sambo and the rifle (user 2026-10-31; drawn from his stance and crouch, cut at 1.0:
+# his boots' cuffs match): his jump, knees tucked; his jump attack a flying knee; the
+# long sweep, the rifle swung by the barrel (its grip moved along: 32 px of the rifle cut out,
+# the muzzle's end painted behind his fists); forward + fire a rifle-butt strike (the bayonet
+# put in line); the headbutt, the hip throw and the flying scissor for
+# his specials; the parries (the rifle upright, user: not a present-arms). Frame 14 (his
+# punch) keeps Tiertex's raised rifle. The scissor is frame 17 (22 and 23: the walk's second and third
+# pictures, frames.i). The rarer ones "nomirror" (memory: pack.i mir_pick).
+0 jump.png from 11 at -3 -6
+1 = 0
+2 flying_knee.png nomirror
+3 = 2
+5 long_sweep.png
+10 butt_strike.png
+18 block.png nomirror from 9 at -13 13 from 0 at -1 13 from 0 at 3 14 from 6 at 0 16 from 0 at 4 15
+19 crouch_block.png nomirror from 10 at 2 17 from 7 at 9 25 from 4 at -33 14 from 10 mirror at -16 11 from 11 at 0 16 from 11 at -2 22
+20 headbutt.png nomirror from 0 mirror at 5 -19 from 4 at -27 7
+21 hip_throw.png nomirror from 9 at 9 -15 from 9 mirror at -11 -16 from 9 at 9 -17 from 6 mirror at -7 -5
+17 scissor.png nomirror
+
+[HANS]
+# A Ringer (user 2026-11-06; drawn from his stance, crouch and sheet, cut at 1.0,
+# the belch and the standing block at 0.955 (drawn 88 px tall for his 84), holes filled from the source): his
+# jump, his jump attack an elbow drop on his side (a takedown, as Igor's scissor), his sweep a low shoulder
+# ram (under the high blows, a big push), back + fire in close a throw: the grab
+# then the bridge ("Hau ruck!"), forward + fire in close his beer belch (a cloud: a
+# daze; its cloud at 0.5: frame 23), the blocks. The rarer ones "nomirror" (memory: pack.i mir_pick). The
+# dive's draft (dive.png) kept, unused.
+# Tiertex's downed picture with its artifacts cleaned (user 2026-11-11: 10 pixels of its top row), painted over:
+# as a patch, its changed pixels only (content/frame_patch.py; the edit: assets/frames_edit/hans/f08.png, first
+# down.png, kept)
+8 f08.patch.png over
+0 jump.png from 0 at -9 0
+1 = 0
+2 elbow_drop.png nomirror
+3 twist.png                      # (user 2026-11-13: into the elbow drop, the roll onto his side: shown while 3
+                                 # updates of the dive or more are left, jumps.i en_dive; cut at 0.5,
+                                 # 28 px forward in its 112: the fist at frame 2's elbow box; cosmetic, 2's boxes kept)
+5 ram.png
+17 belch.png nomirror from 0 at 2 7 from 9 at 12 6 from 9 mirror at -23 1
+18 block.png nomirror from 0 at 2 0 from 0 at 2 -1 from 0 at 4 0
+19 crouch_block.png nomirror
+20 grab.png nomirror
+21 bridge.png nomirror
+24 lift.png nomirror             # (user 2026-11-13: the throw's lift between the grab and the bridge, the other
+                                 # rising: hans.i mv_lift, HN_LIFT_T; cut at 0.5)
+23 cloud.png                # (the belch's cloud, never shown as him: hans.i hn_post; no 22, so the walk
+                            # never shows 23, frames.i wk_turbo)
+
+[SHEPSKI]
+# Jumps (user: long and low, little air time; moves.txt [jump]): his lunge (frame 4), the body
+# stretched. His own pictures (user): drafts from his stance and lunge,
+# reduced to his 16 colours at his stance's size, highlights favoured; to be refined
+# by hand. His jump attack a low flying bite (air_bite, user: more useful there than as his sweep);
+# his sweep a dash-bite from the crouch (dash_bite, user: legs gathered, the jaws ahead of the paws,
+# biting a little upwards), a gallop leading into it (run, user: the dash needs one); a flattened
+# crouch; a leaping bite (raised: in the air) and its latch (user: hanging from the jaws as gravity
+# has it, 25 degrees steeper, the hind paws at the ground) for a special; sitting proudly when he wins.
+# His punch (fire alone, user): a one-pawed claw, standing on the other front paw, leaning in and raking
+# forward (claw.png: drawn from his walk, frame 6; to be touched up by hand), in place of the rearing
+# (forward or back + fire; back + fire alone once forward + fire is a bite). Frames 0, 1, 4 (his jump)
+# keep Tiertex's lunge (user).
+# The rare ones nomirror (user 2026-11-11, model/frame_use.py: under 4 flips a minute facing left): his reel
+# 7, down 8, rearing 10, sit 9, claw 14, latch 20 (~17.5 KB for his second round).
+0 = 4
+1 = 4
+2 air_bite.png
+3 = 2
+5 dash_bite.png from 6 at 39 -15 from 8 mirror at 54 6 from 8 mirror at 17 0
+6 walk6.png over y 0 from 6 at 0 2 from 6 at 0 0
+                                  # (user 2026-11-13: his walk's Tiertex picture drawn 2 px above the floor (its
+                                  # table's y offset 2: its paws too, user) and its body 2 px taller than the
+                                  # stance's and the new walk pictures': on the floor, rows 13, 14 of its legs out;
+                                  # walk6.png the edit, assets/frames_edit/shepski/f06.png: its frame 6 moved 2 rows
+                                  # down, so "from" both ways (2026-11-28: f06.patch.png, its changed pixels only,
+                                  # shipped that frame's edge moved down, ~500 pixels; kept, unused))
+7 nomirror
+8 nomirror
+10 nomirror
+11 flat.png
+12 = 11
+13 = 11
+9 sit.png nomirror
+19 leap.png y 8
+14 claw.png nomirror from 6 at 11 0 from 0 at 8 -1 from 4 mirror at 39 -6
+20 latch.png nomirror
+21 run.png from 7 mirror at 12 -15 from 6 mirror at 22 -22 from 4 at 16 -2 from 4 mirror at 11 -1
+18 lunge.png                     # (user 2026-11-12: his lunge-bite, forward + fire (2026-11-13: cut at
+                                 # 0.42, was 0.5: too large, user; 19 px forward in its 128, the jaws' reach kept); 18 the block's
+                                 # picture for those who block: he never does)
+# His second round (user 2026-11-12): his back jump a hop and a backflip (24 the spring, 25 mid-flip: shepski.i,
+# the hop), under the legs (26, 27 the belly-low strides, 28 the turn); the rare ones nomirror.
+24 hop.png from 0 at -2 0 from 0 mirror at 12 8 from 4 mirror at 15 13 from 4 at -6 0
+25 somer.png nomirror
+26 stride_a.png nomirror
+27 stride_b.png nomirror
+28 turn.png nomirror from 4 at -52 0 from 8 at -16 18
+29 snap.png                      # (user 2026-11-12: his crouch counter-bite, down + back + fire;
+                                 # not 22, 23: frames.i's walk pictures, WK_FRAME)
+30 bark.png nomirror             # (his bark, back, back + fire: no damage; cut at 0.42; rare, the
+                                 # player's only, a cooldown: nomirror, 2026-11-13, for the walk's third picture)
+22 walk.png from 6 at 0 0 from 7 at -20 1  # (user 2026-11-13: his walk in four phases, frames.i wk_turbo: 6 (Tiertex's: the
+23 walk_far.png from 6 at 1 0 from 6 at 0 0  # near foreleg lifted), 22 (the stride, all four paws down), 23 (the
+                                 # far foreleg lifted, folded back), 22; cut at 0.488; the stance between
+                                 # them first: the paces too long, one foreleg only stepping, user)
+# (31: free since 2026-11-15: his code and the others' near legs' table, a data block there from 2026-11-12,
+# are the game's code now: src/sh_code.i.) His ride on Brutus's back (user 2026-11-26, shepski.i sh_ride): his own
+# picture (user 2026-11-26: round 2's b0, build/shepski_ride_pic/round2), stored facing right: drawn mirrored as
+# the engine turns him to Brutus, he faces the tail, his hind legs by the neck; his feet's height by Brutus's
+# picture (shepski.i sh_late .rh: each paw on his back, none floating). Rare: nomirror.
+31 ride.png nomirror
+
+[MARIA]
+# Her black lines softened (user 2026-11-17, of content/soften.py's trial on every fighter: "it doesn't seem to work
+# for any sprite but Maria though (inside and contour)"): when the build composes her pictures, the user's files
+# as they are (content/soften_lines.py). Checked: the build's 24 pictures are the trial's, her boxes the same
+# bytes. OFF for now: her sheet and new pictures pack 2,566 bytes larger (lines of four colours where one
+# black ran) and the disk has about 1.6 KB before the end screens' pictures: the build stopped 962 bytes
+# over. On since the disk's layout work of 2026-11-17 made the room.
+soften
+# A makeover (user 2026-10-31): her whole set redrawn (the user's pick of two,
+# with the other's win, block and reel), an erotic dancer in a bikini, long legs (her reach on melee is her
+# strength), visibly shorter than Helga: 89 px (cut_figs at 0.89; Helga 95). Her crouching block
+# (at 0.92 of the rest: as her crouch, user; blocks.i BKC_FRAME), her crouching side kick as her sweep (its sheet drawn
+# bigger: at 0.88 of the rest, by her head; the leg shortened, to 128 px: a forearm and a knee on the
+# ground; to be touched up at game size by the user), and her specials' pictures: the hip check,
+# the blown kiss and the spinning backfist (17: no move of the engine's
+# shows it). Her high kick and backfist redone (user: to reach Brutus's back, 64 px; the kick a
+# hybrid of hers and a straight one, the backfist aimed down; each at her stance's scale in its sheet). Her walk (frames.i wk_turbo): the step (6), the strut as the passing step (22), her stance
+# as the other step (23: user, two pictures alone looked to limp), the strut again. Lying
+# and winning without a mirror in her region (nomirror: mirrored when drawn, pack.i mir_pick): her set
+# fits only so; her pictures in two parts (frames.py).
+15 stance.png
+16 = 15
+6 walk.png
+22 strut.png
+23 = 15
+14 punch.png
+10 high_kick.png
+18 block_mk.png
+7 reel.png
+0 jump.png y 12
+1 = 0
+2 fly_kick.png y 17
+3 = 2
+4 cpunch.png
+12 crouch.png nomirror
+11 = 12
+13 = 12
+19 crouch_block.png
+5 low_kick.png
+20 hip_check.png
+21 kiss.png
+17 backfist.png
+8 down.png y 2 nomirror
+9 win.png nomirror
+
+[HELGA]
+# A makeover (user): her whole sheet redrawn at once,
+# the same poses: a proud, trained bodybuilder in her late forties, more hulking, a sensual face,
+# the 1980s perm kept (wilder), the abs through an intact top, a grimace reeling, lying on her back with both
+# legs showing (down.png; down_alt.png the other legs); each figure on its original feet line and back edge,
+# its frame grown where the hair or an arm needs room; to be touched up by hand (user); those the size
+# of Tiertex's painted over his on the sheet ("over": no memory; the others new pictures). Her frames that
+# showed the stance (Tiertex's "as 0") show the new one (15).
+# Her walk (user: a walk, not a stride: her confidence): upright, chin up, fists low and swinging, four
+# phases, 4 ticks each (frames.i wk_turbo: 6 the step, heel down in front, 22 the passing step, 23 the
+# other leg's step, 22 again), her stance only standing. 23: drawn into the cycle's empty third
+# frame (the near and far legs swapped, the same stride), the user's touched-up 6 from the belt
+# up. Two drafts (one the step's upper body, the user's pick, its bust; the other the legs,
+# thickened to the stance's thighs) mixed at the belt (scratchpad helga/upper_mix.py: the midriff
+# stretched to bring the belt to the stance's row 44); each cut with the size lock (hair top and belt on
+# the stance's rows, torso and legs scaled apart); the stance's head and hairdo (helga/headswap.py, placed
+# by the lips); the belt's studs dotted back (5 each, as the stance); the back boot's outline column
+# added. Her pointing gesture (Tiertex's frame 6) is her win pose (9: "you're next"); redrawn (user: the
+# rear arm no longer raised in guard, the point more determined): her fist on her hip, the arm fully out,
+# a hard finger (cut by her head's size).
+# New moves' pictures (user 2026-10-30; the user's pick of two; the moves themselves to
+# come): 18 the knee-up guard (her block: side-on, the front thigh raised as a shield low and mid, a
+# parrying hand; also to serve her jump, flying knee and the kick's wind-up), 19 the front kick (high),
+# 20 the chain pull (leaning back, hauling; the throw: her punch; the chain drawn by code, src/helga.i
+# hg_draw, from 21: one ring, 4 x 3 (the first of chain_link.png's four), every 4 px along the chain's
+# length, fist to tip: joined at any slope; user, 2026-10-30: the strips every 8 px came apart while it was
+# cast, steep and short). Cut with the
+# size lock (her head checked: hair to lips 15-16 px, the stance's 16), boxed tight (64, 96, 80 wide).
+# Her crouching punch (4) redrawn (user: low enough to land on Shepski, its reach kept: the arm at half
+# the first redraw's angle; 80 x 62: smaller than the 80 x 81 it replaces).
+# Her jump (0, 1: was her crouch; user: its own picture, both knees tucked: cut by
+# her head's size, 48 x 78) and her jump attack (2, 3: the flying knee, user: the knee guard; content/
+# boxes.txt: the knee's attack box). Her kick ($A, forward + fire) shows the kick (19),
+# after the knee guard as its wind-up (src/helga.i).
+# Her step (6) painted over Tiertex's frame 6 (the same 64 x 95; its y 2 set to 0): the extras' 28 K full.
+# Her build, three interchangeable (user 2026-10-31; the muscular one the default): robust (build.py
+# --variant helga=helga_robust) and fat (--variant helga=helga_fat), cut to these
+# frames (scratchpad cut_sheet3.py), trimmed to the muscular sizes (a few hair pixels; the "over" pictures
+# must keep theirs), but the fat crouching punch and jump (their hair whole: Helga 1 KB left).
+# (The pictures first: "= N" takes N's entry as it stands at that line.)
+# Her crouching punch upright again (user 2026-11-10: the sweep the low blow now): the makeover's (cut at
+# 1.0: cpunch_up.png, 80 x 80, the fist 51-59 px up, 73 out; cpunch.png, the low one, not used)
+4 cpunch_up.png nomirror
+6 walk_step.png over y 0
+9 point.png y 2 nomirror
+22 walk_pass.png
+23 walk_other.png
+7 reel.png over
+8 down.png over from 8 at 6 6 from 8 at 4 7
+# Her rare pictures without a mirror (user 2026-11-10: room for her new moves; model/frame_use.py: 1-3 flips a
+# minute each), flipped when drawn facing left (pack.i mir_pick): the win, the crouching punch, lying, the
+# reel, the crouch
+7 nomirror
+8 nomirror
+12 crouch.png                # (its mirror back, user 2026-11-11: the region's room; the sweep's tell shows it each time)
+# Her punch: the made-over one again (user 2026-11-10; the lunge, punch_lunge.png, and the sheared punch_body.png
+# tried, not used), its arm 1 px longer (user 2026-11-11: punch_arm1.png, the forearm a column more; model: +2
+# 70%, +1 57% at her strength 110)
+14 punch_arm1.png over
+15 stance.png over
+18 knee_guard.png
+19 kick.png
+20 chain_pull.png nomirror
+21 chain_ring.png
+0 jump.png
+# Jumps (user: heavy, not high): her crouch (frame 12), in the air; her jump attack (a boot stomp) to come
+1 = 0
+2 = 18
+3 air_stomp.png nomirror
+10 = 19
+11 = 15
+13 = 15
+16 = 15
+17 = 15
+# Her new moves (user 2026-11-10; the moves themselves to come): 3 the
+# air stomp (her straight jump's attack, the flying knee kept forward), 24 the foot sweep (it knocks
+# down), 26 and 27
+# the hammer blow (a strong press: the fists clasped high; then smashed down at her belt line:
+# the fists at her belt, 42-50 px up). All without a
+# mirror, the chain pull's too (20: 5 flips a minute): her region 1 KB left.
+24 sweep.png nomirror
+5 = 24                      # (the engine's sweep frame the foot sweep's picture: the move hers, moves.i char_can_av)
+26 hammer_up.png nomirror
+27 hammer_down.png nomirror
+
+[MIGUEL]
+# A matador whose cape is a picture of its own (user 2026-11-08), the cape drawn at his hand by his slot (miguel.i,
+# mg_res.i mg_post) while he holds it: each picture's own cape (17, 24-30; not 16, 22, 23: the engine shows them,
+# the reel and the walk's extra steps), and one picture (31) of those his slot draws by rows: in flight, on the
+# floor (also held in the crouching thrust and the sweep, behind him) and over the blinded one's head.
+# Redrawn whole, 2026-11-16 (user: altogether, from his Tiertex sprites and the new portrait, "... at least that
+# doesn't look so expressionless and like he's constantly on his toes, so we don't have to lower his sprite"): two
+# sheets of eight poses (cut by content/sheet_cut.py, his head sized by head_size.py), composed, capeless, his feet
+# flat; the held capes from a sheet of their own, placed and fixed pose by pose with the user (cape_place.py,
+# cape_fix.py); into these pictures by assets/kit/miguel/redraw_frames.py, which prints these lines and mg_capes.
+# None "over" any more: Tiertex's eight (0, 2, 3, 6, 7, 8, 9, 10) leave the sheet, their mirrors kept as before; the
+# redraws of 2026-11-08 (4, 5, 11, 14, 18-21) redrawn with them, without mirrors as before. The blades' tips where
+# they were (the thrust 72, the lunge 91, the crouching thrust 83: his attack boxes end there). His win with its
+# cape painted in (he celebrates with it, wherever it was), the dodge with its own (a veronica). The pictures
+# before: assets/frames_new/miguel/before_redraw, and these lines in git (d3dd208).
+# "lower 3" gone (user 2026-11-15: "Miguel's sprite tends to stand higher than the others, like he's constantly
+# standing on his toes"; Tiertex drew his boots toe down, the heels three rows above the line): his soles on the
+# feet's line now. Off the floor (y): the jump's middle and the aerial thrust's tip as high as they were, the reel
+# his lower foot's 11, the downed one Tiertex's 2.
+0 jump.png y 20 from 9 at -8 -19 from 10 at 11 -18 from 8 at 26 48
+1 = 0
+2 thrust.png y 13 from 10 at -1 -13
+3 stance.png
+15 = 3
+16 = 3
+4 crouch_thrust.png nomirror
+5 sweep.png nomirror
+6 walk.png
+22 passing.png              # (his walk's passing step, 2026-11-17; frames.i WK_FRAME, its
+                            # steps 6 ticks, WK_HALF_MG; its cape under the walk's in 24, by rows: mg_capes.i)
+7 reel.png y 11
+8 down.png y 2
+9 win.png from 10 at 22 1 from 9 at 0 0
+10 lunge.png from 10 at 1 -6 from 10 at 3 -6
+11 crouch.png nomirror
+12 = 11
+13 = 11
+14 kick.png nomirror
+18 parry.png nomirror
+19 crouch_parry.png nomirror
+20 dodge.png nomirror
+21 throw.png nomirror
+17 cape_stance.png
+24 cape_walk.png
+25 cape_jump.png
+26 cape_thrust.png
+27 cape_reel.png from 7 at -40 -35
+28 cape_lunge.png
+29 cape_kick.png
+30 cape_crouch.png
+31 cape_props.png nomirror
+
+[BRUTUS]
+# Tiertex's six pictures kept, each still in a move (user 2026-11-10): the stance, the walk, the downed one,
+# the buck (his high kick), the rearing (his punch), the horns down (the charge's wind-up). The new ones
+# (each pose an edit of his stance; cut at 0.5 by
+# content/cut_figs.py --defringe; the clean win --largest: its snort and dust left out): the block (his
+# shoulder to the attacker, user), the reel (the fall's only: a hit he takes standing, user, his stance as
+# Tiertex's), the win (with and without its snort:
+# alternating), the crouch (his front end lowered under high blows; no jump), the charge's two strides, the
+# horn hook (back + fire), the horn toss's two (forward + fire in close), the stomp (down + fire). All
+# GAMEPLAY ENHANCED's (user). Nomirror (user: memory) all but the stance, the walk and the charge's two strides
+# (drawn the most: their mirrors kept), Tiertex's rarer ones too (the horns, down, the buck, the rearing).
+4 nomirror
+8 nomirror
+10 nomirror
+14 nomirror
+9 win.png nomirror from 6 at -3 31
+17 win_snort.png nomirror from 6 at -3 31
+7 reel.png nomirror from 8 at 5 29 from 0 at 5 28 from 4 at -11 30
+16 = 15
+18 block.png nomirror from 0 at 5 6 from 14 at 4 -1 from 8 at -5 10 from 0 at 8 8 from 8 at 2 12 from 14 at -5 5
+12 crouch.png from 6 at 2 -6 from 6 at 0 -7 from 10 mirror at -37 -11
+11 = 12
+13 = 12
+20 charge_a.png
+21 charge_b.png
+24 hook.png nomirror from 4 at -2 15 from 6 at 4 16
+25 toss_a.png nomirror
+26 toss_b.png nomirror
+27 stomp.png nomirror from 0 at 3 1 from 4 at -10 1 from 10 at -12 -2 from 6 at -2 1 from 10 at -21 -9 from 4 at -4 -1 from 6 at 3 -3
+
+[FRANZ]
+# A beer-hall waiter who never touches anyone, his tray's drinks never spilt (user 2026-11-02;
+# cut by assets/kit/franz/franz_cut.py at 1.0 (k=4); by eye against Tiertex's (user): the crouch,
+# the tray block and the wallet at 0.9 (k=4.44), the keg roll and the sway at 0.85 (k=4.71), the tray smack at
+# 0.95 (k=4.21), the stein lob and the beer splash at 1.05 (k=3.81), the jump at 0.85 (k=4.71). No punch of his
+# own (user 2026-11-03: he touches no one): fire his towel snap in the punch's place (14), fire +
+# forward the waiter's wallet swung on its chain in the high kick's (10); Tiertex's pointing arm his
+# throws' picture, frame 3 (shown by no jump attack: franz.i fz_move). His jump, knees tucked, and
+# his jump attack (at k=6.0, the user's pick), frame 2, its feet where the jump's are (y -18: the
+# towel hangs below); the keg roll in the sweep's place (the keg a projectile, cut out); his crouch,
+# a real one; the tray block and, as his crouching block, the drunken sway; his
+# specials: the tray smack, the splash from his tray's chalice (at k=7.0, user 2026-11-03:
+# wine, not his beer; the splash a prop, its picture's far one) and the stein lob (the stein a projectile), frame 17 (22 and 23: the walk's, frames.i). All flipped when drawn
+# (user: room; pack.i mir_pick), his stance and walk aside.
+0 jump.png nomirror
+1 = 0
+2 jump_snap.png y -18 nomirror
+3 point.png nomirror
+5 keg_roll.png nomirror
+10 wallet.png nomirror from 7 at -9 4 from 14 at -4 0 from 14 at 1 -5 from 0 at 13 1
+11 crouch.png nomirror
+12 = 11
+13 = 11
+14 towel_snap.png nomirror
+18 tray_block.png nomirror
+19 sway.png nomirror
+20 tray_smack.png nomirror
+21 chalice_splash.png nomirror
+17 stein_lob.png nomirror
+
+[SAGAN]
+# Karate adapted to Tahtib, his body as the sticks (user 2026-11-04; drawn from his
+# stance, cut at 1.0; cuts_compare*.png, the user's picks):
+# - the crouch (small, 70% of his height), its block, the rising knife-hand from it
+#   (his crouching punch, the anti-air; frame 17 its record's, sagan.i: no low blow);
+# - the slide (the sweep's move);
+# - the run's two strides (frames 21, 3; user: a rush needs two at least; not 22: the
+#   walk's, frames.i wk_turbo, user 2026-11-05: his walk showed the stride and the overhead; 3 his jump
+#   kick's, which he has none of, moves.txt [no move]);
+# - the standing block redone (the old draft: assets/kit/sagan/block_draft.png);
+# - the overhead in two: the first pair (user 2026-11-05, after the redraws: back to the
+#   first): its wind-up (frame 20: his right arm, the near one, raised) and, the
+#   last try (user: the blow changed, the wind-up left), its blow (frame 23: that near arm
+#   across his chest, chopping down). The tries kept in assets/kit/sagan: overhead_hit_front_arm.png,
+#   overhead_far_arm.png, overhead_kit_windup.png (content/kit/
+#   sagan_overhead.txt: unusable, user), overhead_hit_blow2.png;
+# - his win, a gesture of respect (the right hand on the heart, the head bowed; user:
+#   researched, as across the Arab world; cut at 0.93, 5 rows of the legs taken out, user: too tall, the
+#   legs too long; 4 columns doubled, 7, 10, 12, 20: as broad as in his other frames).
+# The rarer ones "nomirror" (memory: pack.i mir_pick).
+4 rising_knife.png
+5 slide.png
+11 crouch.png from 3 at -1 -24 from 0 mirror at -12 -3 from 3 at 5 0 from 2 at 1 -2 from 7 at 6 13
+12 = 11
+13 = 11
+17 = 4
+18 block.png from 3 at 1 1 from 3 at 1 3
+19 crouch_block.png from 3 at -2 -24
+9 respect.png nomirror
+20 overhead.png nomirror
+21 dash1.png
+3 dash2.png
+23 overhead_hit.png nomirror
+
+[MERKEVA]
+# A commando with krav maga (user 2026-11-06; drawn from his stance and sheet, cut at
+# 1.0, holes filled): he never crouches (user: he lowers himself for no one), so one standing block, back or
+# down + back, for high and low: the missile's case as a riot shield (the missile off his back, his
+# front leg behind the case: user), the old draft kept as block_placeholder.png; his jump (two poses, one above
+# the belt, one below, joined by hand, each scaled to his stance's head), a flying tackle forward (frame 2) and a jumping knee
+# straight up (frame 3; back too: merkeva.i), a headbutt, his victory, arms crossed;
+# the missile: aiming (the missile off his back) and fired (built from it: the nose
+# gone, the backblast over his shoulder; the same launcher, user), the missile in flight (at 0.45,
+# two flames: 23 and 19, never shown as him: no 22, no crouching block; merkeva.i draws them; 19 with BOOM!
+# under it, assets/frames_new/fx/cue_boom_green.png red and white: no fx room for it, nor a frame number). The rarer ones
+# "nomirror"; the missile's two kept mirrored (drawn by his code, as Hans's cloud).
+0 jump.png nomirror from 10 at -2 0  # (user: smaller than him from the waist up: recut at 1.23 above the belt, 1.14
+1 = 0                       # below, his stance's head; 80 x 90, no room for its mirror)
+2 tackle.png nomirror
+3 knee.png nomirror
+9 victory.png nomirror from 0 at -1 2 from 0 at 0 2 from 0 at 0 3 from 0 at -1 3 from 0 at 0 0
+17 headbutt.png nomirror
+18 block.png nomirror from 0 at 11 -10 from 14 mirror at 3 -12
+19 missile2_boom.png from cue BOOM! fill 12 outline 15 at 0 14  # (a sheet: the second flame's missile, rows 0-13;
+                            # BOOM!, rows 14-27, red and white: his palette)
+20 aim.png nomirror from 0 at 0 -7 from 0 at 6 -13 from 0 at 0 -8 from 0 at 5 -13 from 0 at 1 -7 from 0 at 2 -5 from 10 at -4 -12 from 8 at -54 72 from 6 at 6 -11 from 0 at 1 -6 from 0 at 7 -13
+21 fired.png nomirror from 0 at 0 -7 from 0 at 6 -13 from 0 at 0 -8 from 0 at 5 -13 from 0 at 1 -7 from 0 at 2 -5 from 10 at -4 -12 from 8 at -54 72 from 6 at 6 -11 from 0 at 1 -6 from 0 at 7 -13
+23 missile1.png
