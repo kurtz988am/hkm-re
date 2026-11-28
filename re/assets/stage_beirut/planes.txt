@@ -1,0 +1,7 @@
+# Beirut's plane (written by content/planes.py; build.py sky_block, src/sky.i)
+# plane_colours C1 C2 C3: its sprites' colours 1-3 (12-bit), a pair of channels of its own
+plane_colours 222 556 889
+# plane KIND ROW X SPEED DRIFT [left]: plane_KIND.png (16 or 32 px wide), its top row, x in its
+# loop of 1,024 px (in view while in the sky's 512), speed (eighths of the camera's), drift
+# (1/16 px a frame, 1-16383)
+plane bomber 12 600 2 21

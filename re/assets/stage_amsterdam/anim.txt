@@ -1,0 +1,24 @@
+# Amsterdam: the night's lights (user 2026-11-15). DRAFT 4, content/stage_anim_drafts.py: the stage's
+# own pixels: signs dim, windows go dark now and then (colours only), the canal's water moves a
+# pixel either way between the rail's bars; the frames in anim/ are the user's to touch up
+# (NAME_0.png must stay the stage's own pixels).
+# chip: in the stage's part for a stock A500 too (its sky block's room; user 2026-11-16: "fit the planes, camera
+# flashes, and the small neons you suggest into an A500's Chip RAM").
+# 2026-11-16: the blue cocktail sign on the right and windows 3 and 5 out (never in view: "the rightmost blue
+# cocktail sign in Amsterdam doesn't show in the ingame background anyway"); the Bistro sign chip in their room.
+patch 48 56 0:60,1:2,0:3,1:2,0:40,1:8 start 0 anim/nachtclub_0.png anim/nachtclub_1.png
+patch 144 59 0:34,1:10 start 17 chip anim/bistro_0.png anim/bistro_1.png
+patch 208 58 0:14,1:14 start 5 chip anim/cocktail_0.png anim/cocktail_1.png
+patch 48 74 0:5,1:5 start 0 chip anim/bulbs_0.png anim/bulbs_1.png
+patch 288 100 0:1|1:5,2:5,3:5,4:5 start 3 anim/canal_0.png anim/canal_1.png anim/canal_2.png anim/canal_3.png anim/canal_4.png
+patch 336 115 0:1|1:5,2:5,3:5,4:5 start 4 anim/canal2_0.png anim/canal2_1.png anim/canal2_2.png anim/canal2_3.png anim/canal2_4.png
+patch 48 20 0:420,1:160 start 0 anim/window0_0.png anim/window0_1.png
+patch 112 20 0:610,1:110 start 97 anim/window1_0.png anim/window1_1.png
+patch 144 25 0:350,1:210 start 194 anim/window2_0.png anim/window2_1.png
+patch 16 47 0:520,1:180 start 88 anim/window4_0.png anim/window4_1.png
+# The night cyclist (user 2026-11-15: "the odd night cyclist along the canal road"; 2026-11-16: "give him/her some
+# penumbra effect", "The cyclist rides right to left", "too small: they are smaller than the
+# bikes behind them! Also could be a little closer to the fighters and darker?"): a drawn cyclist (cut by
+# cyclist_cut.py --width 52 --pad 64 --lift 0.75), on the street's edge in front of the
+# kerb (its wheels on row 146), 1 px a frame, every 30 s, the first 10 s in.
+rider 97 -70 520 16 1500 10 500 left anim/rider_0.png anim/rider_1.png anim/rider_2.png anim/rider_3.png

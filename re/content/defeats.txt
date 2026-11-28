@@ -1,0 +1,67 @@
+# After-fight story pages (enhanced). Edit freely; the build checks and converts it.
+#
+# One section per beaten fighter, in game order, starting with [NAME], then [ENDING] (shown after
+# Merkeva's page, with Kwon). The page shows the beaten fighter's staggering frame with the
+# section's name above the text. Optional first lines: "title: ..." replaces that name, and
+# "frame: N" shows animation frame N instead (7 = staggering, 8 = on the floor).
+# The text is prose: the build word-wraps it beside the frame, then full width below it, and
+# fails if it does not fit. Characters available: letters, digits, space and
+#   ! ' , - . / : ; < = > ?   (no double quote; lowercase is converted to capitals)
+# Lines starting with # are comments.
+
+[IGOR]
+Fine, fine! I bet my pay on your Human Killing Machine, who never showed up. And your papers cannot
+read: the stencil is Cyrillic; that launcher is of Soviet manufacture. Ask my partner. Shepski, sausage!
+
+[SHEPSKI]
+title: IGOR
+frame: 8
+All right: the fight night was booked from Amsterdam, a club on the canals. That is all I
+know. Now go, and take that useless mutt with you!
+
+[MARIA]
+Some man! You beat a poor dog half to death, and now he follows you around like a puppy?
+Fine, you can see the boss: maybe she'll talk to you, if you ask nicely. Hehe.
+
+[HELGA]
+'Human Killing Machine' was the name I wanted to give to the tournament in the first place, but
+the sponsors backed out because it sounded too violent. Those sissies!
+Anyway, an Arab came to book those fights from my office, to draw out an Israeli even bigger than me.
+His next booking was against some stupid matador in Barcelona.
+
+[MIGUEL]
+They promised me a killing machine. They sent a lousy replacement: I won, but the crowd booed
+me in my own ring. Ayudadme! Open the gate and let Brutus deal with him!
+
+[BRUTUS]
+title: MIGUEL
+frame: 8
+Brutus! He was meant to be my next adversario! OK, the replacement was some German borracho named
+Franz, who knew the Arab. They mentioned a farmhouse in Bavaria.
+
+[HANS]
+Franz is here, alright. He has had enough trouble for one lifetime, and you will not give him
+any further. Franz! Komm sofort raus! This one wants you.
+
+[FRANZ]
+HKM? It was a programme: soldiers who feel nothing. I did my own research into it. Years ago,
+I joined the Multi-National Force in Lebanon. Then Sagan pulled me out of the rubble.
+He wants the Israeli more than anything. Seek him in Beirut. God help you both.
+
+[SAGAN]
+So it was only a cheap rocket after all. There is no programme: just a man with a Russian tube,
+like half of Beirut. Go past the green line: there you will find Merkeva. He is the enemy of
+my people; you are the enemy of my enemy.
+
+[MERKEVA]
+I betrayed God and my nation, and for that I will answer to both. But I regret nothing I did
+to you, Korean: your sport is to fight; I was trained to end fights. That name was never mine: the
+papers read it off the launcher. Now I shall stand tall as I face my responsibilities.
+
+[ENDING]
+title: KWON
+The tube lies in pieces, and the name with it: its three letters were Russian all along,
+N.K.M., a factory inspector's stamp. Kwon heads home to Korea, a limping dog at his heels,
+whose rabies he finally treats. He knows that by 'responsibilities' Merkeva meant the firing squad.
+But something is still amiss: deep down, he feels he was meant for greater things than this
+personal crusade. He will keep fighting and training, hoping he will one day get his true chance.

@@ -1,0 +1,24 @@
+# Barcelona: the crowd cheering, camera flashes (user 2026-11-15). DRAFT 4, content/stage_anim_drafts.py:
+# sections of the stands, their people (the busy pixels: not the stairs, rails, gates) lifted a row or
+# two and a few hands raised, a wave across the stands; the frames in anim/ are the user's to touch up
+# (NAME_0.png must stay the stage's own pixels). Their rests at random (:r, user 2026-11-16: "Ok to randomise the
+# Barcelona crowd"): from 40 updates to 79 a section's (60 before, each round), the flashes' from 2/3 of their
+# old wait to 4/3 of it.
+# chip: in the stage's part for a stock A500 too (its sky block's room; user 2026-11-16: "fit the planes, camera
+# flashes, and the small neons you suggest into an A500's Chip RAM").
+patch 0 66 0:40:r,1:4,0:4,1:4,0:4,1:4 start 0 anim/crowd00_0.png anim/crowd00_1.png
+patch 0 90 0:40:r,1:4,0:4,1:4,0:4,1:4 start 7 anim/crowd01_0.png anim/crowd01_1.png
+patch 48 90 0:40:r,1:4,0:4,1:4,0:4,1:4 start 14 anim/crowd02_0.png anim/crowd02_1.png
+patch 96 66 0:40:r,1:4,0:4,1:4,0:4,1:4 start 21 anim/crowd03_0.png anim/crowd03_1.png
+patch 144 90 0:40:r,1:4,0:4,1:4,0:4,1:4 start 29 anim/crowd04_0.png anim/crowd04_1.png
+patch 192 66 0:40:r,1:4,0:4,1:4,0:4,1:4 start 36 chip anim/crowd05_0.png anim/crowd05_1.png
+patch 288 66 0:40:r,1:4,0:4,1:4,0:4,1:4 start 43 anim/crowd06_0.png anim/crowd06_1.png
+patch 336 90 0:40:r,1:4,0:4,1:4,0:4,1:4 start 50 anim/crowd07_0.png anim/crowd07_1.png
+patch 384 66 0:40:r,1:4,0:4,1:4,0:4,1:4 start 58 anim/crowd08_0.png anim/crowd08_1.png
+patch 432 66 0:40:r,1:4,0:4,1:4,0:4,1:4 start 65 anim/crowd09_0.png anim/crowd09_1.png
+patch 432 90 0:40:r,1:4,0:4,1:4,0:4,1:4 start 72 anim/crowd10_0.png anim/crowd10_1.png
+patch 48 68 0:53:r,1:1,0:2,1:1 start 0 chip anim/flash0_0.png anim/flash0_1.png
+patch 144 76 0:73:r,1:1,0:2,1:1 start 37 chip anim/flash1_0.png anim/flash1_1.png
+patch 240 68 0:93:r,1:1,0:2,1:1 start 74 chip anim/flash2_0.png anim/flash2_1.png
+patch 272 68 0:113:r,1:1,0:2,1:1 start 111 chip anim/flash3_0.png anim/flash3_1.png
+patch 352 76 0:133:r,1:1,0:2,1:1 start 148 chip anim/flash4_0.png anim/flash4_1.png

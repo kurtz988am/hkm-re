@@ -1,0 +1,15 @@
+# Disclaimer page of the attract mode (enhanced). One line of text per screen line, centred by the
+# build; at most 11 lines of 32 characters (the blinking "PRESS FIRE TO START" sits below them).
+# Lowercase is fine. Characters as in bios.txt (no apostrophe). Lines starting with # are comments;
+# an empty line is an empty screen line.
+warning:
+this game contains ethnic and
+gender stereotypes, a 
+byproduct of its time, which 
+might not sit well with modern
+sensibilities.
+
+if you thought the benny hill 
+show was offensive, you might 
+want to develop a sense of 
+humour before trying this one.

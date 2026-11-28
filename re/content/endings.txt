@@ -1,0 +1,65 @@
+# Gauntlet endings: after the last fight of a gauntlet won, a page with the winner's picture (its
+# victory pose, or its pre-fight frame if it has none), name and ending. Kwon's is not his story
+# ending. Edit freely; the build checks and converts it (content/quotes.py).
+#
+# One section per character, [NAME], in game order. Optional first lines: "title: ..." replaces the
+# name, "frame: N" shows animation frame N instead. The text is prose: the build word-wraps it beside
+# the picture, then full width below it, and fails if it does not fit. Characters available: letters,
+# digits, space and   ! ' , - . / : ; < = > ?   (no double quote; lowercase becomes capitals).
+# Lines starting with # are comments.
+
+[KWON]
+After ten fights and ten wins, Kwon uses his improved fight record to apply for the most
+prestigious 'world's warriors' tournament, which takes place once every several years. His application,
+however, is rejected after it is discovered that he has beaten animals and prostitutes.
+
+[IGOR]
+Igor the Fearless returns to his homeland a hero. However, the subsequent political crisis exposes
+his activities in the underground fighting circuit. He is made a scapegoat for the regime's
+decay, tried, and dishonourably discharged, whereas Shepski receives a medal of valour.
+
+[SHEPSKI]
+Woof! The world's toughest fighters, beaten by a dog with rabies. Shepski goes home to Moscow a
+hero: a statue on Red Square, a lifetime supply of sausages, and a vet appointment he keeps
+missing. Grrrr... woof!
+
+[MARIA]
+With the prize money, Maria buys the club from Helga and changes its name. The dance floor now
+clears in eight seconds flat. Some nights she still takes on challengers in the back room, just to
+remember why nobody beats Maria. What happens there, though, stays between Maria and her challenger.
+
+[HELGA]
+Helga returns victorious to the canals, only to find that a new power struggle has claimed her club.
+She finally admits to herself how much she hated playing the mistress all along, and only because men
+expected her to act like one due to her physique. She retires to live the Dutch countrywoman's life...
+with no aid from man, animal, or machine.
+
+[MIGUEL]
+Four hundred bulls, ten fighters, no defeats. Miguel returns to Barcelona as the matador who can
+fight without his cape - though not without his sword. The newspapers stop laughing, until the day
+he is inexplicably found to be among the proponents of the bill to ban bullfighting in Catalonia.
+
+[BRUTUS]
+Brutus is brought back to Girona, and there, heralded as a hero. His glory, however, is short-lived:
+he is taken out of the fighting circuit and put to work as a stud bull until, one day, a group of
+Swedish tourists enjoy a plate of Criadillas made from Brutus' former equipment.
+
+[HANS]
+The Awesome Titan proves he can lift more than tractors. Back on his farm in Bavaria, film
+producers and tractor makers queue at his gate. He tells them all the same thing: he is a farmer.
+Nobody believes him.
+
+[FRANZ]
+Somewhere between the third fight and the tenth, Franz sobered up and found he liked it. He goes
+back to the beer hall, this time to buy it. The past he never talks about stays in Lebanon, and the
+drinks are on him now.
+
+[SAGAN]
+Sagan finally finished the job: Merkeva will never trouble Beirut again. The Lebanese civil war ends
+two years later, and the money from the fight nights goes into rebuilding the street where Sagan
+grew up. Some say he will run for office. Others say he already runs the place.
+
+[MERKEVA]
+No one is left to dispute the name: Merkeva is the Human Killing Machine. But a name the papers
+read off a tube weighs less than he expected. Somewhere in Beirut, the former commando hangs up
+the launcher and starts training men his own way, in his own school of violence.

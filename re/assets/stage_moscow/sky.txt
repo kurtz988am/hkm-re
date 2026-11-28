@@ -1,0 +1,29 @@
+# Moscow's sky (written by content/stage_moscow.py; build.py moscow_wide, src/sky.i)
+# step ROW COLOUR: colour 0 (12-bit) from that screen row; end ROW: black again from there
+step 0 48e
+step 4 58e
+step 5 59e
+step 15 69e
+step 18 6ae
+step 28 7ae
+step 34 7be
+step 43 8bf
+step 52 8cf
+step 59 9cf
+step 71 9df
+step 75 adf
+step 91 aef
+step 93 bef
+end 102
+# smooth: the steps that only shift the hue dropped, the rest blended by alternate lines (build.py
+# sky_smooth; user 2026-11-04: neighbours contrasted)
+smooth
+# colours C1 C2 C3: the clouds' (the sprites' colours 1-3)
+colours 9ab cde fff
+# cloud PICTURE ROW X SPEED DRIFT: cloud_PICTURE.png, its top row, x in the 512-px sky, speed
+# (eighths of the camera's), drift (1/16 px a frame)
+cloud small 3 40 1 2
+cloud small 16 300 1 2
+cloud big 44 120 2 4
+cloud big 62 400 2 4
+cloud small 80 230 2 4

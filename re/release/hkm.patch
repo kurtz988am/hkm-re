@@ -1,0 +1,1606 @@
+# src/hkm.s as a patch to the base disassembly (release/hkmpatch.py; the base: rdis.py --asm of
+# the game image with src/labels.txt). No line of the game's: see hkmpatch.py for the operations.
+base f3a093b38cb96365782fd4a96d78fe3567195fcf
+result 39e309f7929dee272eb9ad2decd79b97ef041a95
+= 1
+- 1 0807f7e16a7501f86998793c395632c1da5bab57
++ ; Original image (byte-identical): vasmm68k_mot -Fbin -m68000 -no-opt -DORIGINAL
++ ; New build (AmigaDOS-track loader):  vasmm68k_mot -Fbin -m68000 -no-opt
++ 
++ ; Build levels (build.py): -DORIGINAL = Tiertex's image, byte-identical; no switch = fixes only;
++ ; -DQOL = + quality of life; -DQOL -DCONTENT = + content additions.
++ 	ifd	CONTENT
++ 	ifnd	QOL
++ 	fail	"CONTENT requires QOL"
++ 	endc
++ 	endc
++ 	ifd	AV
++ 	ifnd	CONTENT
++ 	fail	"AV requires CONTENT"
++ 	endc
++ 	endc
++ 	ifd	TRACE
++ 	ifd	QOL
++ 	ifnd	AV
++ 	fail	"TRACE is for the fixed profile (the original engine) or the remaster"
++ 	endc
++ 	endc
++ 	endc
++ 	ifd	CONTENT
++ ENGINE	equ	1				; the data-driven fighter update (engine.i)
++ 	ifnd	BOXES
++ BOXES	equ	1				; hits by boxes (engine.i box_hits, boxes_data.i)
++ 	endc
++ 	ifnd	TICKS
++ TICKS	equ	1				; 16.7 updates a second (engine.i, model/ticks.py)
++ 	endc
++ 	ifnd	SLOTS
++ SLOTS	equ	1				; any fighter in either slot (slots.i)
++ 	endc
++ 	endc
++ 	ifd	BOXES
++ 	ifnd	ENGINE
++ 	fail	"BOXES requires ENGINE"
++ 	endc
++ 	endc
++ 	ifd	TICKS
++ 	ifnd	BOXES
++ 	fail	"TICKS requires BOXES"
++ 	endc
++ 	endc
++ 	ifnd	FIGHT_FRAMES
++ FIGHT_FRAMES	equ	5		; video frames per fight frame (A500 original: 5 = 10 fps)
++ 	endc
++ 	ifnd	TIMING_DEFAULT
++ TIMING_DEFAULT	equ	1			; TICKS: the timing option's default (1 turbo, 0 original)
++ 	endc
++ 	ifnd	GAMEPLAY_DEFAULT
++ GAMEPLAY_DEFAULT equ	1			; TICKS: step 5's gameplay (1 enhanced, 0 Tiertex's)
++ 	endc
++ 	ifnd	DIFFICULTY_DEFAULT
++ DIFFICULTY_DEFAULT equ	0			; SLOTS: the damage (0 balanced, 1 Tiertex's)
++ 	endc
++ 	ifd	AV				; the remaster (user 2026-11-26): colour 0 behind the fighters on the
++ 	ifnd	PF_BG				; pre-fight, win and defeat screens (qol.i prefight_shown, content.i
++ PF_BG		equ	$234			; story_palette; ST format, 3 bits a gun, the Amiga's doubled; a test
++ 	endc					; build's: build.py --define PF_BG=$356), the texts streamed on the
++ PF_SHD		equ	1			; first two and the pre-fight's city with a black shadow a row lower
++ 						; (talk.i shd_text; user 2026-11-26)
++ CS_CALL	macro					; a call to cont.i's code (talk.i win_scene): the Amiga's below
++ 	ifnd	ST				; $8000 (free_1c00: absolute short), the ST's in the menus' half
++ 	jsr	(\1).w				; as its caller (talk.i)
++ 	else
++ 	bsr.w	\1
++ 	endc
++ 	endm
++ 	else
++ PF_BG		equ	0
++ PF_SHD		equ	0
++ 	endc
++ 	ifd	ST
++ 	include	"st_abi.i"			; the Atari ST conversion: the platform's entry points
++ CHIPS		equ	ST_CHIPS		; (the base of the routines that program the blitter: its registers'
++ 	else					; stand-in there, atari/src/st_blit.i)
++ CHIPS		equ	$dff000
++ 	endc
++ BLIT	macro					; after a write to BLTSIZE: the ST's blit by the processor
++ 	ifd	ST
++ 	jsr	(ST_BLIT).l
++ 	endc
++ 	endm
++ RES_PART	set	1			; the remaster's overlay (ovl.i): a module included for its
++ OVL_PART	set	1			; resident part, then for its overlay part (both: the others)
+= 10
++ 	ifnd	ST
+= 1
++ 	else						; (the ST: no DMA to stop; boot2 has taken the machine over)
++ 	dcb.w	4,$4e71
++ 	endc
+= 21
++ 	ifnd	CONTENT
+= 2
++ 	else						; content: fire in the attract loop opens the
++ 	jsr	(attract_menu).l			; START GAME / OPTIONS menu (menu.i)
++ 	nop
++ 	endc
++ game_begin:						; (versus.i: a new game from here)
+= 7
+- 2 7627f38a0016ebe02ccea243b9340760bc61275e
++ 	ifd	START_ENEMY				; test build: start at enemy START_ENEMY (0-9), in
++ 	move.w	#START_ENEMY,($42e).w			; $000884's 12 bytes (no hook: the area below
++ 	ifnd	SLOTS					; $4260 is full in the remaster)
++ 	move.w	#START_ENEMY/2,($416).w			; $00088a: level = enemy / 2
++ 	else
++ 	jsr	(set_stage).l				; (slots.i: the stage by the mode, from $42E)
++ 	endc
++ 	else
+^ 44                                 ; $000884: enemy number
++ 	ifnd	SLOTS
+^ 45                                 ; $00088a: level = enemy / 2
++ 	else						; slots: the stage by the mode (slots.i)
++ 	jsr	(first_stage).l
++ 	endc
++ 	endc
++ 	ifnd	QOL
+= 1
++ 	else						; qol: debug mode (T-H-U-N-D-E on the title) now survives
++ 	nop						; the start of a game: the flag is only cleared at
++ 	nop						; boot (L_000BA8 clears $400-$504)
++ 	nop
++ 	nop
++ 	endc
++ 	ifnd	SLOTS
+= 1
++ 	else						; slots: a versus rematch keeps the stage (versus.i)
++ 	jsr	(stage_reset).l
++ 	nop
++ 	endc
+= 3
++ 	ifnd	AV
+= 2
++ 	else						; the remaster: then the menus' texts back (ovl.i)
++ 	jsr	(ovl_after).l
++ 	nop
++ 	endc
+= 2
++ 	ifnd	QOL
+= 1
++ 	else						; qol: next enemy, or the debug-mode choice
++ 	jsr	(next_enemy).l
++ 	endc
++ 	ifnd	SLOTS
+= 3
++ 	else						; slots: the stage by the mode (slots.i)
++ 	jsr	(set_stage).l
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	endc
+= 3
++ 	ifnd	SLOTS
+= 2
++ 	else						; slots: versus goes on to its select screen
++ 	jmp	(fight_lost).l				; (versus.i; else as these two)
++ 	nop
++ 	endc
+= 2
++ 	ifnd	CONTENT
+= 1
++ 	else						; content: after the fight's load, hold the story
++ 	jsr	(story_after_load).l			; page shown before it (also does the clr.w)
++ 	endc
+= 3
++ 	ifnd	AV
+= 2
++ 	else						; the remaster: the fight's code in after the
++ 	jsr	(ovl_pre).l				; pre-fight talk (ovl.i)
++ 	nop
++ 	endc
+= 5
++ 	ifnd	AV
+= 2
++ 	else						; the remaster: the stage's palette kept (wide.i)
++ 	jsr	(stage_show).l
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	endc
+= 2
++ 	ifnd	AV
+= 1
++ 	else						; the remaster: the tune on the starter's beat
++ 	nop						; (starter.i)
++ 	nop
++ 	endc
+= 2
++ 	ifnd	AV
+= 1
++ 	else						; (not while a starter is armed: starter.i)
++ 	jsr	(st_music).l
++ 	endc
+= 1
++ 	ifnd	AV
+= 1
++ 	else
++ 	move.w	#4,d0				; (song 1, the fights' version: song1.i)
++ 	endc
+= 4
++ 	ifd	ORIGINAL
+= 2
++ 	else						; fix: fight frame paced by VBL instead of a CPU-speed delay
++ 	ifnd	TICKS
++ 	move.w	#FIGHT_FRAMES,(frames_per_pass).l	; pace the fight by VBLs
++ 	else						; ticks: by the timing option (engine.i)
++ 	jsr	(tick_pace).l
++ 	nop
++ 	endc
++ 	endc
++ 	ifnd	TICKS
+= 3
++ 	else						; ticks: the old passes' clock (engine.i tick_clock)
++ 	jsr	(tick_clock).l
++ 	bra.w	L_00097c
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	endc
+= 1
++ 	ifd	ORIGINAL
+= 5
++ 	else						; fix: Kwon used last frame's joystick (punch carried over from the title, 1 frame lag)
+^ 101 				; read the joystick first ...
+^ 97 
++ 	ifnd	QOL
++ 	ifnd	TRACE
+^ 98 				; ... so Kwon gets this frame's input
+^ 99 
++ 	else						; trace build: the inputs, the AI, then a record
++ 	jsr	(trace_inputs).l			; (trace.i; also the bsr L_003a26 below)
++ 	nop
++ 	nop
++ 	nop
++ 	endc
++ 	else						; qol: no lost taps (content: fire on press)
++ 	jsr	(fire_input).l				; also the move.w and L_002eba's work
++ 	nop
++ 	nop
++ 	nop
++ 	endc
++ 	ifd	TRACE
++ 	ifnd	QOL
++ 	nop					; (trace.i trace_inputs calls it)
++ 	nop
++ 	else
+^ 100 			; (the remaster's trace: engine.i tick_ai)
++ 	endc
++ 	else
+^ 100 
++ 	endc
++ 	endc
+= 2
++ 	ifnd	ST
+= 5
++ 	ifnd	AV
+= 1
++ 	else						; (the remaster: Tiertex's F9 / F10 pause retired, user
++ 	nop						; 2026-11-26; its room the P pause's clean view: pause_view)
++ 	nop
++ 	endc
+= 1
++ 	else						; (the ST: Turbo's ticks at the Amiga's speed, one in four not
++ 	jsr	(st_tick).l				; drawn: fixes.i; the same 28 bytes)
++ 	dcb.w	11,$4e71
++ 	endc
+= 3
++ 	ifnd	TICKS
+= 1
++ 	else						; ticks: by the timing option (engine.i)
++ 	jsr	(tk_end40).l
++ 	endc
+= 11
++ 	ifnd	TICKS
+= 1
++ 	else
++ 	jsr	(tk_end42).l
++ 	endc
+= 4
++ 	ifnd	AV
+= 1
++ 	else						; the match's last knockdown, whoever wins: MATCH
++ 	move.w	#7,$4(a0)				; OVER (frame 7, content/match_over.py; user 2026-11-26)
++ 	endc
+= 11
++ 	ifnd	QOL
+= 1
++ 	else						; qol: P pauses, Esc fades out to the title, debug keys
++ 	jsr	(fight_keys).l				; also does the tst.w ($418).l
++ 	endc
+= 5
++ 	ifnd	TICKS
+= 2
++ 	else
++ 	jsr	(tk_down_a1).l
++ 	nop
++ 	nop
++ 	nop
++ 	endc
+= 7
++ 	ifnd	TICKS
+= 2
++ 	else
++ 	jsr	(tk_down_a0).l
++ 	nop
++ 	nop
++ 	nop
++ 	endc
+= 15
++ 	ifnd	AV
+= 1
++ 	else						; (and the "Knockdown!" voice: sfx.i; the thrown
++ 	jsr	(fs_knock).l				; object's kind cleared: spec.i)
++ 	endc
+= 24
++ 	ifd	ORIGINAL
+= 2
++ 	else						; fix: the banner stays drawn while the jingle ends
++ 	jsr	(banner_hold).l				; (the screen froze for seconds)
+^ 198 
++ 	endc
+= 4
++ 	ifnd	CONTENT
+= 2
++ 	else						; content: energy recharge option (menu.i)
++ 	jsr	(recharge_gate).l			; also does the lea and the tst
++ 	nop
++ 	endc
+= 9
++ 	ifnd	TICKS
+= 1
++ 	else
++ 	jsr	(tk_recharge).l
++ 	nop
++ 	endc
+= 22
++ 	ifnd	AV
+= 3
++ 	else						; the remaster (user 2026-11-11): the box logo stays on
++ 	dcb.w	7,$4e71				; through the image's start and the title's loads (the
++ 	endc					; bootblock's list, boot.s: no game list, no restart)
++ 	ifnd	ST
+= 2
++ 	else
++ 	dcb.w	6,$4e71
++ 	endc
++ 	ifnd	AV
+= 7
++ 	else						; (the logo's list sets its own; the title's sets the
++ 	dcb.w	21,$4e71			; game's below its picture: title.i ti_tail)
++ 	endc
+= 1
++ 	ifnd	ST
+= 1
++ 	else						; (the ST: the platform's frame interrupt enters it, st_abi.i)
++ 	jsr	(ST_VBL).l
++ 	endc
+= 1
++ 	ifnd	AV
+= 3
++ 	else						; (no black, no game list: the logo)
++ 	dcb.w	6,$4e71
++ 	endc
++ 	ifd	AV
++ 	jsr	(ti_boot).l			; the title's picture and file, the logo faded out, the
++ 	dcb.w	31,$4e71			; loading screen faded in, the songs' samples (title_res.i)
++ 	else
+= 2
++ 	ifd	ORIGINAL
+= 2
++ 	else						; fix: Tiertex loaded the title picture twice
++ 	nop						; in a row (same entry, same destination)
++ 	nop
++ 	nop
++ 	nop
++ 	endc
+= 11
+- 1 b285d0599f91f004d2dcc00718101768b83d081b
++ 	endc						; (the remaster: no tune while the boot loads, user
+^ 273                          ; $000c74 2026-11-11: the attract's start, L_000e18)
+= 3
++ 	ifnd	QOL
+= 4
++ 	else						; qol: Kwon's frames packed (pack.i)
++ 	jsr	(pack_kwon).l
++ 	ifd	AV
++ 	jsr	(pl_boot).l			; the remaster: files read ahead into the extra RAM, the title
++ 	else					; on display (preload.i: none without)
++ 	nop
++ 	nop
++ 	nop
++ 	endc
++ 	nop
++ 	nop
++ 	nop
++ 	endc
+= 21
++ 	ifnd	AV
++ 	ifnd	CONTENT
+= 5
++ 	else						; enhanced: none in versus (content.i)
++ 	jmp	(vs_score1).l
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	endc
++ 	else						; the remaster: from the packed HUD (hud.i)
++ 	jmp	(hud_score1).l
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	endc
+= 1
++ 	ifnd	AV
++ 	ifnd	CONTENT
+= 5
++ 	else
++ 	jmp	(vs_score2).l
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	endc
++ 	else
++ 	jmp	(hud_score2).l
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	endc
++ 	ifnd	AV
+= 20
++ 	else
++ ; The remaster (user 2026-11-26): Tiertex's F9 / F10 pause retired (F9 a busy wait until F10, the music
++ ; playing on; its other keys led to rts only), P's the one pause (qol.i pause_game); in its room:
++ ; pause_game's wait, each frame (in place of its wait_vbl): H, a fresh press, switches the dim off and on,
++ ; the fight's picture at its full brightness, still frozen and silent (for a screenshot); then the frame's
++ ; wait. a2 = the key table, d1.b = H as last seen (pause_game's loop leaves d1 alone; at first the dimmed
++ ; palette's last colour, never a key's $FF).
++ pause_view:
++ 	move.b	KEY_H(a2),d0
++ 	cmp.b	d0,d1
++ 	beq.b	.w
++ 	move.b	d0,d1
++ 	beq.b	.w				; (let go)
++ 	lea	(pause_palette).l,a0		; dimmed again ...
++ 	bchg	#0,(sky_dim).l			; (sky.i: bit 0 the sky's half; the clouds still either way)
++ 	beq.b	.p
++ 	movea.l	($440).w,a0			; ... or the fight's own palette
++ .p:	move.l	a0,($444).w			; (irq_level3: at the next VBL)
++ .w:	jmp	(wait_vbl).l
++ ; pause_game, P pressed again (in place of its bsr.w wait_p_released): what the buttons did in the pause
++ ; forgotten, a press held through it ignored until let go (sh_res.i st_end, as after FIGHT!).
++ pv_resume:
++ 	jsr	(st_end).l
++ 	jmp	(wait_p_released).l
++ 	ifgt	*-$d44
++ 	fail	"the pause's clean view does not fit in L_000d0a's room"
++ 	endc
++ 	dcb.b	$d44-*,0
++ 	endc
+= 50
++ 	ifnd	ST
+= 1
++ 	else
++ 	move.w	#$333,($ffff8240).l
++ 	endc
+= 2
++ 	ifnd	ST
+= 1
++ 	else
++ 	move.w	#$0,($ffff8240).l
++ 	endc
+= 3
++ 	ifnd	QOL
+= 1
++ 	else						; qol: title cycle entry (debug reset; content: scores page)
++ 	jsr	(title_enter).l				; resets the text page, then the tst
++ 	endc
+= 5
++ 	ifnd	AV
+= 2
++ 	else						; the remaster: the title (the boot's loading screen) by
++ 	jsr	(TI_OUT).l			; its own fade, else as before (title_res.i)
++ 	clr.w	($41c).w
++ 	endc
+= 2
++ 	ifd	ORIGINAL
+= 2
++ 	else						; fix: first scores step after a fade: 5 frames (A500)
++ 	jmp	(scores_after_fade).l
++ 	nop
++ 	endc
+= 3
++ 	ifnd	AV
+= 8
++ 	else						; the remaster: the 32-colour title by its own copper list
++ 	jsr	(TI_SHOW).l			; (title_res.i)
++ 	dcb.w	15,$4e71
++ 	endc
++ 	ifnd	CONTENT
+= 1
++ 	else						; content: longer title hold
++ 	move.w	#TITLE_HOLD,d7
++ 	endc
+= 1
++ 	ifd	ORIGINAL
+= 2
++ 	else						; fix: fixed A500 period per iteration
++ 	jsr	(tick_title).l
++ 	nop
++ 	endc
+= 10
++ 	ifnd	AV
+= 2
++ 	else
++ 	jsr	(TI_OUT).l			; (title_res.i: the title's fade)
++ 	bra.b	L_000e40
++ 	endc
+= 75
++ 	ifnd	CONTENT
+= 1
++ 	else						; content: page text pointer (scores / disclaimer)
++ 	movea.l	(text_page).w,a6			; scores or disclaimer
++ 	endc
+= 5
++ 	ifnd	CONTENT
+= 1
++ 	else						; content: the page's line length (content.i page_geom)
++ 	adda.w	(page_cols).w,a6
++ 	endc
+= 5
++ 	ifnd	CONTENT
+= 1
++ 	else
++ 	adda.w	(page_cols).w,a6
++ 	endc
+= 2
++ 	ifnd	CONTENT
+= 1
++ 	else
++ 	adda.w	(page_cols).w,a6
++ 	endc
+= 3
++ 	ifnd	QOL
+= 1
++ 	else						; qol: scores page step (debug code check; content: prompt)
++ 	jsr	(page_step).l				; also does the move.l #$4e002,($440).l
++ 	nop
++ 	nop
++ 	endc
+= 12
++ 	ifnd	CONTENT
+= 1
++ 	else						; content: per-page pause length
++ 	move.w	(pause_len).w,d7
++ 	endc
+= 1
++ 	ifd	ORIGINAL
+= 2
++ 	else						; fix: fixed A500 period per iteration
++ 	jsr	(tick_hiscore).l
++ 	nop
++ 	endc
+= 14
++ 	ifnd	CONTENT
+= 3
++ 	else						; content: scores -> disclaimer (logo stays) -> fade -> title
++ 	jmp	(page_done).l				; also does the fade and clr.w ($44e).l
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	endc
+= 7
++ 	ifnd	CONTENT
+= 1
++ 	else						; content: the page's columns and left edge
++ 	move.w	(page_cols).w,d1
++ 	endc
+= 1
++ 	ifnd	CONTENT
+= 1
++ 	else
++ 	add.w	(page_x).w,d0
++ 	endc
+= 9
++ 	ifnd	CONTENT
+= 1
++ 	else						; (its last start column: 40 - columns)
++ 	sub.w	(page_clip).w,d2
++ 	endc
+= 4
++ 	ifnd	CONTENT
+= 1
++ 	else						; content: a line of up to 32 (page_buf)
++ 	lea	(page_buf).w,a0
++ 	endc
+= 9
++ 	ifnd	CONTENT
+= 1
++ 	else
++ 	lea	(page_buf).w,a1
++ 	endc
+= 128
++ 	ifd	ORIGINAL
+= 5
++ 	else						; fix: delay counts display lines, not CPU cycles
++ 	jmp	(delay_lines).l
++ 	dcb.b	8,0
++ 	endc
+= 11
++ 	ifd	ORIGINAL
+= 1
++ 	else						; fix: optional multi-frame pacing (frames_per_pass)
++ 	jsr	(swap_pace).l
++ 	nop
++ 	endc
+= 4
++ 	ifnd	AV
+= 1
++ 	else						; the remaster: a sky stage's lists (sky.i)
++ 	ifnd	ST
++ 	move.l	(cop_a).l,($dff080).l
++ 	else						; (the ST: the front screen copied to its own, st_abi.i)
++ 	jsr	(ST_SWAP).l
++ 	nop
++ 	nop
++ 	endc
++ 	endc
+= 4
++ 	ifnd	AV
+= 1
++ 	else
++ 	ifnd	ST
++ 	move.l	(cop_b).l,($dff080).l
++ 	else
++ 	jsr	(ST_SWAP).l
++ 	nop
++ 	nop
++ 	endc
++ 	endc
+= 7
++ 	ifnd	ST
+= 1
++ 	else
++ 	lea	($ffff8240).l,a1
++ 	endc
+= 3
++ 	ifnd	ST
+= 1
++ 	else
++ 	nop
++ 	endc
+= 35
+- 1 f941facb60e6fab0cc3ca763ef8f320eb52da9ee
+^ 794                        ; $001614 (the remaster: entered from ctl.i irq3_av)
+= 4
++ 	ifnd	ST
+= 1
++ 	else						; (the game's palettes are the ST's own: as they are)
++ 	lea	($ffff8240).l,a1
++ 	endc
+= 3
++ 	ifnd	ST
+= 1
++ 	else
++ 	nop
++ 	endc
+= 4
++ 	ifd	ORIGINAL
+= 1
++ 	else						; fix: VBL counter
++ 	jsr	(vbl_hook).l				; clears $414, counts VBLs
++ 	endc
+= 2
++ 	ifnd	ST
+= 1
++ 	else						; (the ST: the platform's own frame work, st_abi.i)
++ 	jsr	(ST_FRAME).l
++ 	nop
++ 	endc
+= 218
++ 	ifd	AV				; the remaster: never reached (tools_dead.py, 2026-11-15): Tiertex's debug keys' reader, unreferenced in the original too
++ free_18fc:					; free room, 128 bytes (the code after it stays at its address): menu.i's
++ MSTR	set	2				; strings (menu_str.i, 2026-11-26: out of the samples' block; the ST's
++ 	include	"menu_str.i"			; all of them)
++ 	ifd	ST
++ MSTR	set	3
++ 	include	"menu_str.i"
++ 	else					; (the Amiga: the continues' lines and data, cont.i)
++ CONT_PART	set	2
++ 	include	"cont.i"
++ CONT_PART	set	1
++ 	include	"cont.i"
++ 	endc
++ 	ifgt	*-free_18fc-128
++ 	fail	"free_18fc's contents: past its 128 bytes"
++ 	endc
++ 	dcb.b	free_18fc+128-*,0
++ 	else
+= 40
++ 	endc
+= 1
++ 	ifnd	AV
+= 1
++ 	else						; (the stage's palette only: wide.i)
++ 	jmp	(stage_pal_load).l
++ 	endc
+= 3
++ 	ifnd	AV
+= 4
++ 	else						; remaster: a sixth stage, Kwon's (slots.i)
++ 	jsr	(stage_entry).l
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	endc
+= 9
++ 	ifnd	QOL
+= 3
++ 	else						; qol: the enemy's frames packed (pack.i)
++ 	ifnd	SLOTS
++ 	jmp	(pack_enemy).l
++ 	else						; slots: each slot's character (slots.i)
++ 	jmp	(pack_slots).l
++ 	endc
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	endc
+= 1
++ 	ifnd	AV
+= 5
++ 	else						; the remaster: a wide stage's window too (wide.i)
++ 	jmp	(stage_restore).l
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	endc
+= 4
++ 	ifnd	SLOTS
+= 1
++ 	else						; slots: each side its character's box (slots.i)
++ 	ifnd	AV
++ 	jmp	(hud_slots).l
++ 	else						; the remaster: from the packed HUD (hud.i)
++ 	jmp	(hud_fight).l
++ 	endc
++ 	endc
+= 128
++ 	ifd	AV				; the remaster: never reached (tools_dead.py, 2026-11-15): Tiertex's sheet mirroring (pack.i's instead)
++ free_1c00:					; free room, 168 bytes (the code after it stays at its address)
++ 	ifd	ST				; (the ST: menu.i's strings, menu_str.i; the Amiga: the continues'
++ MSTR	set	4				; code, cont.i)
++ 	include	"menu_str.i"
++ 	else
++ CONT_PART	set	3
++ 	include	"cont.i"
++ 	endc
++ 	ifgt	*-free_1c00-168
++ 	fail	"free_1c00's contents: past its 168 bytes"
++ 	endc
++ 	dcb.b	free_1c00+168-*,0
++ 	else
+= 66
++ 	endc
+= 1
++ 	ifd	ORIGINAL
+= 1
++ 	else						; fix: the fade's first step takes 2 frames (A500)
++ 	jsr	(fade_start).l				; also does the movea.l ($404).l,a0
++ 	endc
+= 50
++ 	ifnd	ST
+= 10
++ 	else						; (the ST: the ST's screen with them, fixes.i st_cls;
++ 	jmp	(st_cls).l				; the same 30 bytes)
++ 	dcb.w	12,$4e71
++ 	endc
+= 46
++ 	ifnd	AV
+= 1
++ 	else						; the remaster: slot 1's x by its width (slots.i:
++ 	jsr	(pf_x1).l			; clear of the place, select.i prefight_flag)
++ 	endc
++ 	ifnd	CONTENT
+= 1
++ 	else						; content: lower, the words above (talk.i)
++ 	move.w	#PF_FEET,$2(a0)
++ 	endc
+= 2
++ 	ifnd	SLOTS
+= 5
++ 	else						; slots: slot 2's character (slots.i; the remaster:
++ 	ifnd	AV				; select.i pf_x2s, by its width)
++ 	jsr	(prefight_x).l
++ 	else
++ 	jsr	(pf_x2s).l
++ 	endc
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	nop
++ 	endc
+= 5
++ 	ifnd	CONTENT
+= 1
++ 	else
++ 	move.w	#PF_FEET,$2(a0)
++ 	endc
+= 4
++ 	ifnd	SLOTS
+= 1
++ 	else						; slots: the destination's flag (select.i)
++ 	jsr	(prefight_flag).l
++ 	endc
+= 2
++ 	ifnd	CONTENT
+= 1
++ 	else						; content: knockdown rule option (menu.i)
++ 	jsr	(prefight_rule).l			; carry over: does the cmpi
++ 	nop
++ 	endc
+= 31
++ L_001fc8:
++ 	ifnd	QOL
+= 1
++ 	else						; qol: fire skips the pre-fight screen
++ 	jsr	(prefight_shown).l			; also does the move.w
++ 	nop
++ 	endc
+= 3
++ 	ifnd	QOL
+= 1
++ 	else
++ 	jsr	(prefight_wait).l			; also does the tst.w (flags for the bne)
++ 	endc
+= 46
++ 	ifnd	ST
+= 3
++ 	else						; (the ST: the keyboard's processor reports keys by its own
++ 	lea	(D_0013de).l,a0				; interrupt, the platform's, which keeps this table)
++ 	jsr	(ST_KEYS).l
++ 	dcb.w	3,$4e71
++ 	endc
+= 45
++ 	ifd	ORIGINAL
+= 3
++ 	else						; fix: keyboard handshake timed by display lines
++ 	jsr	(kbd_handshake_wait).l
++ 	nop
++ 	endc
+= 7
++ 	ifnd	ST
+= 17
++ 	else						; (the ST: the keyboard's processor's reports, as the game
+^ 831 					; keeps a joystick: st_abi.i; port 0's button to d1, as the
++ 	jsr	(ST_INPUT).l				; Amiga's code leaves it; the same 76 bytes)
++ 	move.w	d0,($400).l
+^ 1915 
++ 	jsr	(ST_INPUT).l
+^ 1576 
++ 	andi.w	#$10,d1
+^ 1959 
++ 	move.w	d0,($402).l
++ 	bra.w	st_joy_done
++ 	dcb.b	34,0
++ st_joy_done:
++ 	endc
++ 	ifnd	QOL
+= 1
++ 	else						; qol: keyboard control merged into the input
++ 	jsr	(input_merge).l				; also does the or.w d1,($402).l
++ 	endc
+= 62
++ 	ifnd	AV
+= 1
++ 	else						; (the knockdown's banner first, behind the
++ 	jsr	(kd_first).l				; fighters: spec.i; then this test)
++ 	endc
+= 16
++ 	ifnd	AV
+= 1
++ 	else						; the remaster: the block's pop too (fx 8, 9),
++ 	cmpi.w	#$b,$4(a6)				; and the latched bite's (10)
++ 	endc
+= 19
++ 	ifnd	AV
+= 1
++ 	else						; the remaster: Maria's lips too (fx 11), the props
++ 	jsr	(thrown_pick).l				; (props.i: also the compare's flags)
++ 	endc
+= 8
++ 	ifnd	AV
+= 1
++ 	else						; the remaster: more frames (pack.i)
++ 	cmpi.w	#FRAMES_MAX,d5
++ 	endc
+= 11
++ 	ifnd	QOL
+= 3
++ 	else						; qol: fighters from their packed frames
++ 	jmp	(draw_frame_new).l			; (pack.i; other actors come back here)
++ 	nop
++ 	endc
++ draw_frame_flip:
+= 49
++ 	ifnd	SLOTS
+= 2
++ 	else						; slots: by the slots' characters (slots.i)
++ 	jmp	(slot_frames).l
++ 	nop
++ 	endc
+= 213
++ 	ifnd	ST
+= 1
++ 	else						; (the ST: no blitter: the processor, st_abi.i)
++ 	jmp	(ST_BLITB).l
++ 	endc
+= 46
++ 	ifnd	ST
+= 1
++ 	else
++ 	jmp	(ST_BLITC).l
++ 	endc
+= 29
++ 	ifd	AV				; the remaster: never reached (tools_dead.py, 2026-11-15): Tiertex's fire debounce (qol.i's instead)
++ free_2eba:					; free room, 76 bytes (the code after it stays at its address): menu.i's
++ MSTR	set	1				; strings (menu_str.i)
++ 	include	"menu_str.i"
++ 	ifgt	*-free_2eba-76
++ 	fail	"free_2eba's contents: past its 76 bytes"
++ 	endc
++ 	dcb.b	free_2eba+76-*,0
++ 	else
+= 22
++ 	endc
+= 1
++ 	ifnd	QOL
+= 2
++ 	else						; qol: a round starts without leftover fire
++ 	jsr	(round_reset).l				; also the lea and the move.w
++ 	nop
++ 	endc
+= 18
++ 	ifd	ORIGINAL
+= 1
++ 	else						; fix: Kwon showed frame 0 (crouch) on the first fight pass
+^ 1420 				; guard frame; $8(a0) is already 0 from the clear above
++ 	endc
++ 	ifnd	AV
+= 2
++ 	else						; the remaster: a wide arena's middle (wide.i)
++ 	jmp	(round_wide).l
++ 	rts					; (never reached: the size)
++ 	endc
+= 1
++ 	ifnd	TICKS
+= 1
++ 	else						; ticks: by the pixel positions (engine.i)
++ 	jmp	(tick_side).l
++ 	endc
+= 33
++ 	ifnd	CONTENT
+= 2
++ 	else						; content: fighters and sparks kept on screen
++ 	jsr	(fight_clamp).l				; also does the lea and the move
++ 	nop
++ 	endc
+= 5
++ 	ifnd	ENGINE
+= 2
++ 	else						; engine: the moves as data (engine.i)
++ 	jmp	(engine_fighter).l
++ 	nop
++ 	endc
+= 373
++ 	ifnd	CONTENT
+= 1
++ 	else						; content: full-width arena (gameplay.i)
++ 	jsr	(arena_back_right).l
++ 	endc
+= 5
++ 	ifnd	CONTENT
+= 1
++ 	else						; content: full-width arena
++ 	jsr	(arena_front_right).l
++ 	endc
+= 5
++ 	ifnd	CONTENT
+= 1
++ 	else						; content: full-width arena
++ 	jsr	(arena_back_left).l
++ 	endc
+= 5
++ 	ifnd	CONTENT
+= 1
++ 	else						; content: full-width arena
++ 	jsr	(arena_front_left).l
++ 	endc
+= 24
++ 	ifd	BOXES					; boxes: both hits at once (engine.i box_hits)
++ 	jmp	(box_hits).l
++ 	nop
++ 	else
++ 	ifnd	QOL
+= 2
++ 	else						; qol: one hit per attack (content: no push from the floor)
++ 	jsr	(hit_entry).l				; also the tst / bne
++ 	nop
++ 	endc
++ 	endc
+= 44
++ 	ifnd	QOL
+= 2
++ 	else						; qol: one hit per attack
++ 	jsr	(hit_mark).l				; also the move and the subi
++ 	nop
++ 	endc
+= 12
++ 	ifnd	QOL
+= 2
++ 	else						; qol: one hit per attack
++ 	jsr	(hit_check).l				; also the clr and the lea
++ 	endc
+= 60
++ 	ifnd	TICKS
+= 1
++ 	else
++ 	jsr	(tk_spark).l
++ 	endc
+= 30
++ 	ifnd	TICKS
+= 1
++ 	else
++ 	jsr	(tk_spark).l
++ 	endc
+= 60
++ 	ifnd	SLOTS
+= 2
++ 	else						; slots: Tiertex's, or the enhanced's bottle
++ 	jmp	(dmg_entry).l				; (damage.i)
++ 	endc
++ L_0038da:
+= 40
++ 	ifnd	TICKS
+= 1
++ 	else
++ 	jsr	(tk_fall).l
++ 	endc
+= 30
++ 	ifnd	TICKS
+= 2
++ 	else						; ticks: on the old passes only (engine.i)
++ 	jmp	(tick_ai).l
++ 	nop
++ 	endc
++ L_003a2e:
+= 46
++ 	ifnd	CONTENT
+= 1
++ 	else						; content: arena walls moved
++ 	cmpi.w	#4,$0(a6)				; AI corner (left wall + 4)
++ 	endc
+= 6
++ 	ifnd	CONTENT
+= 1
++ 	else						; content: arena walls moved
++ 	ifnd	AV
++ 	cmpi.w	#31,$0(a6)				; AI corner (right wall - 7)
++ 	else						; the remaster: the arena's (wide.i)
++ 	jsr	(tx_right).l
++ 	endc
++ 	endc
+= 26
++ 	ifnd	SLOTS
+= 1
++ 	else						; slots: slot 2's character (slots.i)
++ 	jsr	(is_franz).l
++ 	nop
++ 	endc
+= 47
++ 	ifnd	SLOTS
+= 1
++ 	else						; slots: by slot 2's character, not the line-up
++ 	jsr	(ai_index).l				; position (slots.i)
++ 	endc
+= 82
++ 	ifnd	SLOTS
+= 1
++ 	else						; slots: slot 2's character (slots.i)
++ 	jsr	(is_franz).l
++ 	nop
++ 	endc
+= 22
++ 	ifnd	TICKS
+= 1
++ 	else
++ 	jsr	(tk_thrown).l
++ 	endc
+= 26
++ 	ifnd	TICKS
+= 2
++ 	else						; ticks: on the old passes only (engine.i)
++ 	jmp	(tick_thrown).l
++ 	nop
++ 	endc
+= 3
++ 	ifnd	AV
+= 1
++ 	ifnd	CONTENT
+= 1
++ 	else						; content: the full-width arena: off the screen (a
++ 	cmpi.w	#40,d0				; fighter can stand at 0-38: a bottle went at 4 / 36)
++ 	endc
++ 	else						; the remaster: off the arena (wide.i)
++ 	jsr	(bottle_x).l
++ 	nop
++ 	endc
+= 5
++ 	ifnd	CONTENT
+= 1
++ 	else						; content: (left of 0 wraps: caught above)
++ 	cmpi.w	#0,d0
++ 	endc
+= 1
++ 	ifnd	SLOTS
+= 1
++ 	else						; slots: Tiertex's flight, or Franz's
++ 	jsr	(fr_fly).l				; high and low bottles (slots.i)
++ 	endc
+= 37
++ ; ---- disk loader ($3E44-$4260) -------------------------------------------------
++ ; ORIGINAL: Tiertex custom-format MFM loader (+ an unused track writer at $4084).
++ ; Default:  trackload.i, AmigaDOS-format tracks; padded so later addresses do not move.
++ 	ifd	ORIGINAL
+= 2
++ 	else
++ 	include	"trackload.i"
++ music_speed_var: dc.l	6			; ticks per row; effect F sets the low byte
++ 						; (here: the replayer reads it pc-relative)
++ 	ifd	CONTENT
++ text_page:	dc.l	hiscore_table		; page shown by the scores screen (abs.w: below $8000)
++ pause_len:	dc.w	SCORES_PAUSE		; its pause, in ticks
++ page_cols:	dc.w	25			; its lines: length, left edge (characters), last
++ page_x:		dc.w	7			; start column (content.i page_geom)
++ page_clip:	dc.w	15
++ page_buf:	dcb.b	34,0			; a line being drawn (L_0010c0)
++ 	endc
++ 	ifd	AV
++ ; blocks.i bk_land, in place of its "jsr (dmg_strength).l" (a5 blocking a6's blow, d2 its picture; bk_land's
++ ; d0-d2/a0 and d2/a4-a6 on the stack): Miguel standing with the cape held dodges, a plain miss (user
++ ; 2026-11-13: no damage, no block stun, no push, no pop or sound; the blow met nothing: the attacker's whiff,
++ ; engine.i en_fresh): the dodge shown (frame 18: mg_ai.i mg_swap's), bk_land left (ne). Crouched or without
++ ; the cape, the sword parry: dmg_strength, a block as ever. (Thrown objects: blocks.i bk_bottle, a parry
++ ; still.) Here for the room (the content area full).
++ bk_dodge:
++ 	cmp.w	#BK_FRAME,d2			; (standing; crouched: the parry)
++ 	bne.b	.n
++ 	exg	a5,a6
++ 	jsr	(en_char).l			; (d0: a5's)
++ 	move.l	a2,-(a7)
++ 	jsr	(mg_state).l			; (a2: a5's state)
++ 	subq.w	#CHAR_MIGUEL_,d0		; (d0 his no more: dmg_strength's d1, d2)
++ 	bne.b	.x
++ 	tst.b	MG_CAPE(a2)			; (MG_HELD)
++ .x:	movea.l	(a7)+,a2
++ 	exg	a5,a6
++ 	bne.b	.n
++ 	move.w	d2,$4(a5)
++ 	lea	4+16(a7),a7			; (its return, bk_land's d2/a4-a6)
++ 	jsr	(en_fresh).l			; (a6's blow met nothing)
++ 	movem.l	(a7)+,d0-d2/a0
++ 	andi.b	#$fb,ccr			; (ne: bk_land's)
++ 	rts
++ .n:	jmp	(dmg_strength).l
++ 
++ ; engine.i en_dispatch, d4 a floor move a6 has no picture for (after his slot's specials: EM_SPINKICK ..
++ ; EM_SPINSWEEP, every one has the punch and the kick), d1 the stick (0, 1 forward, 2 back): a player's, another
++ ; of his in its place (user 2026-11-13: no dead inputs, whatever the buttons; the computer's as ever, the
++ ; matrix unchanged: ctl.i pl_cpu): the spin kick his kick, the spin sweep his sweep; a crouching punch or a
++ ; sweep he lacks, the standing move of the stick's way (Merkeva: no crouch; down + back his spin kick). pl: d4
++ ; the move (en_dispatch takes it from its specials again); mi: the computer's, d0 the stick as without fire.
++ en_sub:	jsr	(pl_cpu).l
++ 	bne.b	.c
++ 	move.b	.s-EM_SPINKICK(pc,d4.w),d4
++ 	bne.b	.r
++ 	move.w	d1,d4
++ 	addq.w	#EM_PUNCH,d4
++ .r:	rts
++ .c:	andi.w	#$f,d0
++ 	moveq	#-1,d4
++ 	rts
++ .s:	dc.b	EM_KICK,0,0,EM_SWEEP		; (EM_SPINKICK .. EM_SPINSWEEP)
++ 	endc
++ 	ifgt	*-$4260
++ 	fail	"trackload.i does not fit below $4260"
++ 	endc
++ 	dcb.b	$4260-*,0
++ 	endc
+= 3
+- 1 521e2ff659969bdc7001bbf96e486a005cb89f2d
++ 	dc.b     $00,$00                                                        ; $004262
++ D_004264:
++ 	dc.b     $00,$00                                                        ; $004264
+= 2
++ 	ifnd	AV
+= 1
++ 	else						; song 4: song 1, the fights' version (song1.i)
++ 	jsr	(mt_song).l
++ 	endc
+= 21
++ 	ifnd	ST
+= 1
++ 	else						; (the ST: no sample there, the ST's own data)
++ 	nop
++ 	endc
+= 12
++ 	ifnd	AV
+= 1
++ 	else						; (a sound's channels spared: song1.i)
++ 	jmp	(mt_stop).l
++ 	endc
+= 14
++ 	ifnd	AV
+= 1
++ 	else						; (and a sound's channel handed back: sfx.i)
++ 	jsr	(sx_vbl).l
++ 	endc
++ 	ifd	AV
++ 	ifnd	TRACE
++ 	ifnd	ST
++ 	bra.w	L_004336				; (the tune's tick by CIA-B's timer: ctl.i)
++ 	else
+^ 3216 				; (the ST: the tick from the frame's, 50 a second: each
++ 	endc						; song's own rate, its header's, is that: ctl.i MT_NORM)
++ 	else
+^ 3216 
++ 	endc
++ 	else
+= 1
++ 	endc
+= 7
++ 	ifd	ORIGINAL
+= 1
++ 	else						; fix: no self-modifying code (stale on 68020+ instruction caches)
++ 	move.l	music_tick_count(pc),d0			; d0 is free here
++ 	cmp.l	music_speed_var(pc),d0
++ 	nop
++ 	endc
+= 7
+- 1 81b5b11873af620ae3b87bacfe98961d44bf2242
++ 	movea.l  #CHIPS+$a0,a5                             ; $004364
+= 5
+- 1 d7ab8464e90291267edf1d5eae4b9dbd5141f1bf
++ 	movea.l  #CHIPS+$b0,a5                             ; $004378
+= 5
+- 1 0510a5241735df02cf96df5a563c862df365e248
++ 	movea.l  #CHIPS+$c0,a5                             ; $00438c
+= 5
+- 1 9f06f475bf870f75d63851af7b23018adce1c00f
++ 	movea.l  #CHIPS+$d0,a5                             ; $0043a0
+= 4
++ 	ifnd	AV
+= 2
++ 	else						; (a sound's channel left alone: sfx.i)
++ 	jsr	(sx_tick).l
++ 	endc
+= 139
+- 1 4c9cdd0478cd0a220275ca68df752e388dd88006
++ 	movea.l  #CHIPS+$a0,a5                             ; $004566
+= 2
+- 1 3ca3b7fdba677d445f6d2e9f28078328cd0103d5
++ 	movea.l  #CHIPS+$b0,a5                             ; $004576
+= 2
+- 1 d7c2c00927278b3f8aa84c8cd9e8bf750ab35401
++ 	movea.l  #CHIPS+$c0,a5                             ; $004586
+= 2
+- 1 5bb0c03e53b6a5dd70bd9d78d49e1391b328f9ef
++ 	movea.l  #CHIPS+$d0,a5                             ; $004596
+= 2
++ 	ifd	ORIGINAL
+= 3
++ 	else						; fix: music DMA restart wait timed by display lines
++ 	jsr	(music_dma_wait).l
++ 	nop
++ 	nop
++ 	endc
+= 2
++ 	ifnd	AV
+= 1
++ 	else						; the remaster: DMA on, then Paula's latch waited
++ 	jsr	(mt_dma_on).l			; for (fixes.i)
++ 	endc
+= 3
+- 2 cfdb5af01618978c7e7315907ef6a89cdee36d00
++ 	move.l   $a(a6),(CHIPS+$d0).l                      ; $0045d0
++ 	move.w   #$1,(CHIPS+$d4).l                         ; $0045d8
+= 4
+- 2 525a78697fdc02adfc2920f44b8bd1c4289be6f2
++ 	move.l   $a(a6),(CHIPS+$c0).l                      ; $0045ee
++ 	move.w   #$1,(CHIPS+$c4).l                         ; $0045f6
+= 4
+- 2 99256944e71050b8252f34e7a6a1903ee13214fb
++ 	move.l   $a(a6),(CHIPS+$b0).l                      ; $00460c
++ 	move.w   #$1,(CHIPS+$b4).l                         ; $004614
+= 4
+- 2 b043fcb8b302a1e4bce7471728b358552c1b00f0
++ 	move.l   $a(a6),(CHIPS+$a0).l                      ; $00462a
++ 	move.w   #$1,(CHIPS+$a4).l                         ; $004632
+= 15
++ 	ifnd	AV
+= 1
++ 	else						; (song 1: from its restart, song1.i)
++ 	jsr	(mt_restart).l
++ 	endc
+= 3
++ 	ifnd	AV
+= 2
++ 	else						; song 1's cells from its tracks (song1.i)
++ 	jsr	(mt_cell).l
++ 	endc
+= 13
++ 	ifnd	AV
+= 1
++ 	else						; (the fights' version quieter: song1.i)
++ 	jsr	(mt_vol).l
++ 	endc
+= 3
++ 	ifnd	AV
+= 2
++ 	else						; (a sample played from its start, then its loop: song1.i)
++ 	jsr	(mt_loop).l
++ 	endc
+= 16
+- 1 33cf2c94240921499a7ac86955125b1209c251d4
++ 	move.w   $14(a6),(CHIPS+$96).l                     ; $004706
+= 9
+- 1 74fcab19b820b9d4ad9c3513b6915bd0463a631e
++ 	move.w   d0,(CHIPS+$9e).l                          ; $004730
+= 37
++ 	ifnd	AV
+= 1
++ 	else						; (the fights' version quieter, its C too: song1.i)
++ 	jsr	(mt_cvol).l
++ 	endc
+= 7
++ 	ifd	ORIGINAL
+= 1
++ 	else						; fix: effect F sets the speed variable
++ 	move.b	d0,(music_speed_var+3).l
++ 	endc
+= 14
+- 1 44ed572e9cd51838e2d3d7d29fbc33f7b8af86b8
++ 	move.w   d0,(CHIPS+$9e).l                          ; $0047dc
+= 42
++ ; QoL builds: song header bytes 0-311 with the two looped strings (samples 2 and 5) set for
++ ; samples.i: length = the loop + 2 words, repeat start 4 (the pad music_start clears).
++ packed_loops	macro				; song header file
++ 	incbin	\1,0,72
++ 	dc.w	STRINGS6_LOOP+2			; sample 2 strings6: length (words)
++ 	incbin	\1,74,2			; (volume)
++ 	dc.w	4				; repeat start (bytes from the pointer)
++ 	ifnd	AV
++ 	incbin	\1,78,162-78
++ 	else					; the remaster (samples.i): hallbrass as kept, sample 4
++ 	incbin	\1,78,102-78			; (korgstring, never played) the fights' lead (song1.i)
++ 	dc.w	HB_LEN/2
++ 	incbin	\1,104,132-104
++ 	dc.w	LEAD_LEN/2			; (length (words), volume, repeat start (bytes), repeat
++ 	dc.b	0,47				; length (words))
++ 	dc.w	4,(LEAD_LEN-4)/2
++ 	incbin	\1,140,162-140
++ 	endc
++ 	dc.w	STRINGS3_LOOP+2			; sample 5 strings3: length
++ 	incbin	\1,164,2
++ 	dc.w	4				; repeat start
++ 	ifnd	AV
++ 	incbin	\1,168,312-168
++ 	else
++ 	incbin	\1,168,222-168
++ 	dc.w	SW_LEN/2			; (sample 7 steinway as kept)
++ 	incbin	\1,224,312-224
++ 	endc
++ 	endm
++ 	ifnd	QOL
+= 27
+- 1 792d007ee6db71b3704de209944f8ed3f955616b
++ 	incbin   "data/00f980.bin"                       ; $00f980, 3712 bytes
++ D_010800:
++ 	dc.b     $ed,$ee                                                        ; $010800
++ D_010802:
++ 	incbin   "data/010802.bin"                       ; $010802, 2886 bytes
+= 29
++ 	else						; qol: the samples packed (samples.i)
++ 	include	"samples.i"
++ 	endc
+= 1
++ 	ifnd	QOL
+= 2
++ 	else
++ 	ifnd	AV						; qol: loop starts for the packed samples
++ 	packed_loops	"data/017270.bin"
++ 	incbin	"data/017270.bin",312
++ 	dcb.b    88,0
++ 	else						; the remaster (user 2026-11-13): song 1 is the variation
++ 	incbin	"../build/song1_header.bin"		; (content/fight_variation.py: its own header, 600
++ 	endc					; bytes; its samples the shared list's, samples.i)
++ 	endc
++ 	ifnd	AV
+= 1
+- 4 458c362bbdcc0433e0b7f50f44f23521f05598ab
++ 	else						; the remaster: the patterns as tracks, the rest freed
++ 	incbin	"../build/song1_tracks.bin"		; (content/fight_variation.py: half tracks, song1.i)
++ song1_end:						; (the fights' song loaded up to here: pfload.i mt_pick)
++ 	include	"song2_blk.i"			; (songs 2 and 3 with song 1: user 2026-11-17, the memory laid out by
++ 	include	"song3_blk.i"			; role; from here to the image's end the remaster's resident code and
++ 	dcb.b	s3_pat+3*1024-*,0		; tables in one piece, its free bytes together before $22AE0)
++ 	include	"song1.i"
++ 	include	"sfx.i"				; the sound effects ("Knockdown!" was here: 7,064 bytes
++ 						; free to $1A8C8 since 2026-11-14)
++ 	include	"boxflip.i"			; the right side's portrait mirrored (hud.i)
++ 	include	"credits.i"			; the credits page's text (416 bytes, from the menus' half:
++ 	even					; content_data.i; its room for the story's texts, user 2026-11-14)
++ 	include	"fight_res.i"			; the fights' code that waited for room (user 2026-11-15)
++ 	even
++ 	include	"sh_code.i"			; Shepski's code, out of his frame 31 (user 2026-11-15)
++ 	even
++ 	include	"sky_flap.i"			; a flier's frames (sky.i: its area full; user 2026-11-16)
++ 	even
++ 	include	"tl_vbl.i"			; the motor left on between loads (trackload.i: its area full)
++ 	even
++ 	include	"inflate.i"			; the deflated files (dz.i; user 2026-11-16)
++ 	ifd	AV
++ 	include	"mg_capes.i"			; Miguel's held capes' table (mg_res.i: its area full)
++ 	endc
++ 	ifd	ANIM				; (the remaster's, build.py's profile: a stage's animation, from
++ 	even					; the extra RAM, user 2026-11-15, 16)
++ 	include	"stage_anim.i"
++ 	endc
++ 	even
++ 	endc
++ 	ifnd	AV				; (the remaster: with song 1, above; this place the resident code's)
++ 	include	"song2_blk.i"
+= 2
++ 	endc
++ 	ifd	ORIGINAL
+= 1
+- 6 bfca3320d3283cb55fd1fec1b2b9616c150aa29d
++ 	else
++ ; ---- new code in the free gap between song 2 (patterns end $1B320) and song 3 ($1DF20)
++ 	ifnd	AV
++ 	dcb.b	$1b400-*,0
++ 	endc
++ 	ifd	AV
++ OVL_PART	set	0			; (the remaster: engine.i, pack.i, content.i's resident
++ 	endc					; parts; their overlay parts in ovl_fight.i, ovl_text.i)
++ 	include	"fixes.i"
++ 	ifd	TRACE
++ 	ifnd	AV
++ 	include	"trace.i"			; fight trace recorder (test builds)
++ 	endc
++ 	endc
++ 	ifd	ENGINE
++ 	include	"engine.i"			; data-driven fighter update
++ 	endc
++ 	ifd	QOL
++ 	include	"qol.i"
++ 	endc
++ 	ifd	CONTENT
++ 	include	"content.i"
++ 	endc
++ 	ifd	AV
++ 	include	"av.i"
++ 	include	"demo_res.i"			; the attract's demo fights: their resident part
++ 	include	"title_res.i"			; the 32-colour title: its file's places, its entries
++ 	include	"guard.i"			; the guard: its resident part
++ 	include	"spec.i"			; the fighters' own code: their hooks, their state
++ 						; (out of the samples' block: the overlay's area)
++ 	include	"ai_fz.i"			; the AI's Franz (the fight's half is full)
++ 	include	"fz_res.i"			; Franz's soaking (his slot is full)
++ 	include	"sky.i"				; a wide stage's sky: graded, with clouds
++ 	include	"starter.i"			; a round's starter: FIGHT! and its call
++ 	include	"props.i"				; the fighters' props (out of the content area: the
++ 						; packed files' table, Sagan's slot)
++ OVL_PART	set	1
++ 	endc
++ 	ifnd	AV
++ 	ifgt	*-$1df20				; (watchpoint-tested free: $1B5C0-$1DF1F)
++ 	fail	"new code does not fit below $1DF20"
++ 	endc
++ 	dcb.b	$1df20-*,0
++ 	endc
++ 	endc
++ 	ifnd	AV				; (the remaster: with song 1, above)
++ 	include	"song3_blk.i"
++ 	endc
++ 	ifd	ORIGINAL
+= 1
++ 	else
++ 	ifnd	AV
++ 	dcb.b	$1ed78-*,0				; (song 3's patterns: zeros up to here)
++ 	endc
++ 	ifd	CONTENT
++ 	ifnd	AV
++ 	include	"content_data.i"			; free area: $1ED78-$21578
++ 	else						; the remaster: resident code (the texts: the overlay,
++ 						; samples.i, ovl.i; dz.i: samples.i)
++ 	include	"flags.i"				; (out of the samples' block: the overlay's area
++ 						; there the larger; reached by absolute addresses)
++ 	include	"cache.i"				; the loads kept in the extra RAM, if any
++ OVL_PART	set	0			; (its equates; the font in the menus' half, ovl_text.i)
++ 	include	"bios.i"				; (the pages' font: by absolute addresses, out of
++ 						; the samples' block as flags.i)
++ OVL_PART	set	1
++ 	include	"hud.i"					; the fights' HUD packed (as dz.i)
++ 	include	"wide.i"				; a wide stage, scrolled
++ 	include	"fx_cue.i"				; the remaster's hit cues (content/cues.py)
++ OVL_PART	set	0			; (its loading in the menus' half: ovl_text.i)
++ 	include	"pfload.i"			; the fight's loads during the pre-fight screen
++ OVL_PART	set	1
++ 	include	"mg_ai.i"			; Miguel's AI (his slot's room)
++ 	include	"mk_res.i"			; Merkeva's resident part (his slot's room)
++ 	include	"sh_res.i"			; the thrown object's shadow (the missile's meeting)
++ 	include	"passtime.i"			; (test builds: the pass timer)
++ 	endc
++ 	endc
++ 	ifnd	AV
++ 	ifgt	*-$21578
++ 	fail	"content data does not fit below $21578"
++ 	endc
++ 	dcb.b	$21578-*,0
++ 	endc
++ 	endc
+= 10
++ 	ifnd	BOXES
+= 1
++ 	else
++ 	ifnd	AV
++ 	dcb.b	$215c0-*,0
++ 	else						; (the remaster: from the string's end, 30 bytes more for
++ 	even						; the packed files' table: the title's, the samples')
++ 	endc
++ 	include	"boxes_data.i"				; hit boxes (free area $215C0-$22AE0)
++ 	ifd	AV
++ 	include	"ctl.i"					; the remaster's fire controls (resident)
++ 	include	"dz_table.i"				; the packed files' table (dz.i; generated by build.py)
++ 	include	"dz.i"					; the packed files' loading (from samples.i, 2026-11-14)
++ 	ifd	ANIM
++ 	even
++ 	include	"cue_size.i"				; hit cues by strength, with extra RAM (user 2026-11-16;
++ 	endc						; the resident room after the overlay too small)
++ 	include	"mg_res.i"				; Miguel's resident part (his slot's room)
++ 	ifd	TRACE
++ 	include	"trace.i"				; the remaster's trace recorder (test builds)
++ 	endc
++ 	endc
++ 	ifgt	*-$22ae0				; (2026-11-09: $22A90 for a while: the image's last bytes
++ 	fail	"box tables do not fit below $22AE0"	; came out wrong, the bootblock's unpacker's stack on the
++ 	endc						; packed input's end, fixed in boot.s; the track loader's buffer from $22AE0)
++ 	dcb.b	$22ae0-*,0
++ 	endc
+= 3

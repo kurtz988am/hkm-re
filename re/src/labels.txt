@@ -1,0 +1,88 @@
+; Names for rdis.py. Format: ADDR name [code | dcl N]
+;   code  = also a code entry point (for code nothing branches to)
+;   dcl N = N longword pointers, emitted as dc.l label references
+; Addresses are in the original Tiertex game image (loaded at $800).
+
+; --- entry, timing, interrupts
+800     start
+13d0    delay                   ; busy-wait d0 x 800 dbra: CPU-speed dependent
+1522    swap_screens_wait_vbl
+1614    irq_level3              ; VBL: music, palette, frame flag
+208c    irq_level2              ; CIA-A: keyboard
+20c8    read_keyboard
+c98     reboot
+
+; --- unreferenced code
+165e    unref_165e code
+166e    unref_166e code
+18fc    unref_18fc code
+
+; --- disk
+1d70    load_table              ; {dest.l, len.l, track.w}: title, HUD, logo/fx, Kwon, ...
+1d98    load_table_bg           ; 5 backgrounds, indexed by level ($416)
+1dca    load_table_enemy        ; 10 enemies, indexed by enemy ($42e)
+1fee    load_pi1_mask
+201a    load_pi1                ; load Degas PI1 via buffer ($404), ST->Amiga planar
+1c00    mirror_sheet
+3e3a    disk_load_a6
+3e44    disk_load blob 4260     ; a0 -> {dest.l, len.l, track.w}; the loader whole an opaque blob (rdis.py: a crack's differs)
+4084    disk_write
+
+; --- drawing
+19e2    restore_background
+24e4    draw_actor
+250a    draw_frame
+2cb0    blit_bob
+2cac    bob_x
+2cae    bob_y
+2e4e    blit_copy
+21da    copper_a
+21fe    copper_b
+
+; --- animation frame tables (18 x {offset.w, width.w, height.w, yoffset.w})
+2594    enemy_frame_tables dcl 10
+25d8    cur_player_frames
+25dc    cur_enemy_frames
+25e0    frames_kwon
+2670    frames_igor
+2700    frames_shepski
+2790    frames_maria
+2820    frames_helga
+28b0    frames_miguel
+2940    frames_brutus
+29d0    frames_hans
+2a60    frames_franz
+2af0    frames_sagan
+2b80    frames_merkeva
+2c48    cur_fx_frames
+2c4c    frames_fx
+
+; --- music (15-sample Soundtracker replayer)
+4266    music_start             ; d0 = song 1..3
+42f0    music_stop
+4326    music_vbl
+433c    music_tick
+4528    music_row
+4684    music_channel_row
+4320    music_song
+4322    music_playing
+4324    music_loop
+484c    music_row_offset
+4850    music_position
+4854    music_tick_count
+4347    music_speed             ; immediate operand of cmpi.l at $4342, patched by effect F
+48a2    period_table
+48f0    samples
+17234   sample_ptr_list dcl 15
+17270   song_hkmone
+1a8c8   song_hkmtwo
+1df20   song_hkmthree
+21578   cur_song
+2157c   song_table dcl 6
+
+; --- high scores (WHDLoad saves $100 bytes from here)
+128a    hiscore_table
+
+; --- operands that look like in-image addresses but are not
+10f6    - nosym                 ; lea $d4e: screen offset (row 84, col 30) for hiscore entry, added to ($404)
+3f8a    - nosym                 ; lea $10802: original loader's MFM buffer, not image data

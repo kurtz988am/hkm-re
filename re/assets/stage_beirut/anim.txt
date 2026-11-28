@@ -1,0 +1,7 @@
+# Beirut: the tank fires now and then (user 2026-11-15). DRAFT 1, content/stage_anim_drafts.py: the muzzle
+# flash, then its smoke; the flash's step shakes the screen and booms (:sb). The frames in anim/ are the
+# user's to touch up (tank_0.png must stay the stage's own pixels).
+patch 336 62 0:83|1:2:sb,2:2,3:4,4:6,5:8,0:250 anim/tank_0.png anim/tank_1.png anim/tank_2.png anim/tank_3.png anim/tank_4.png anim/tank_5.png
+# Beirut: a small fire flickering in the ruin on the right (user 2026-11-16). DRAFT 1,
+# content/stage_anim_drafts.py beirut_fire: four flame shapes in turn, 2-3 updates each at random
+patch 400 40 0:20|1:2:r,2:2:r,3:2:r,4:2:r,2:2:r,1:2:r,3:2:r start 10 anim/fire_0.png anim/fire_1.png anim/fire_2.png anim/fire_3.png anim/fire_4.png

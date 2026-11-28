@@ -1,0 +1,14 @@
+# release/images.txt - the images build.py makes (SHA-1), checked by release/make_release.py: a
+# release built from its files and the originals alone, against the source tree's own.
+# Tiertex's loading logo (no bootlogo.* dropped in):
+3b61f07b1aec22da84a5268b7ebfa472e1f79167  build/hkm_fixed.adf
+399200f2bb5bfc2957e8ecdd5f077a715669dfbd  build/hkm_plus.adf
+eee1a08adfc3236583b4119eff8cecd263211166  build/hkm_enhanced.adf
+63ad228eaa4a0657e32fecbdb8b89f82a2c1d7a1  build/hkm_remaster.adf
+408765161d0943807242ec139ff63981e8b7d781  build/hkm_remaster.st
+# with a bootlogo.png of SHA-1 cab2955ac04c33617761f2c2575636852a36af9d (the project's own; not shipped):
+3b61f07b1aec22da84a5268b7ebfa472e1f79167  build/hkm_fixed.adf
+399200f2bb5bfc2957e8ecdd5f077a715669dfbd  build/hkm_plus.adf
+1256de09d611f696d952364982f16bc461450b0b  build/hkm_enhanced.adf
+198a9d8301e3735d9c4aea2a0a9f57435b9433bb  build/hkm_remaster.adf
+408765161d0943807242ec139ff63981e8b7d781  build/hkm_remaster.st

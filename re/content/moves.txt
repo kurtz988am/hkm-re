@@ -1,0 +1,178 @@
+# Damage with DIFFICULTY: BALANCED (DIFFICULTY: TIERTEX keeps Tiertex's, the hardest). content/moves.py
+# converts this file (the build runs it); edit freely. Energy: 47 points a bar.
+#
+# A hit takes  base x strength x character / 10000  points, rounded, at least 1; the computer's hits
+# also x [balanced] at the opponent's place / 100. The computer attacks at medium (until the new AI).
+#
+# Tiertex's, for comparison: Kwon's hit is light 1, medium 2, strong 3 whatever the move; the enemies'
+# follow their pictures' width times a factor rising along the story: Igor's crouching punch 12,
+# Merkeva's high kick 56 (more than a bar).
+
+[base]                  # points at medium strength, shared by every character
+punch           2
+high kick       3
+spin kick       4
+crouch punch    2
+sweep           2
+spin sweep      3
+jump kick       3       # straight jump
+flying kick     3       # jump forward
+flying spin     4       # jump back
+charge          5       # Brutus's rush (back held, then forward + fire)
+bottle          3       # Franz's thrown bottle
+
+[push]                  # steps of 8 px the blow pushes back (light, medium, strong): GAMEPLAY ENHANCED
+punch           1 1 2   # (TIERTEX: one step, every blow)
+high kick       1 2 3
+spin kick       2 3 4
+crouch punch    1 1 2
+sweep           3 4 5   # off-balance moves: a big push (user: a knockdown that gets up, maybe later)
+spin sweep      4 5 6
+jump kick       1 2 3
+flying kick     2 2 3
+flying spin     2 3 4
+charge          6 7 8   # Brutus's
+bottle          1 1 2
+
+[override]              # character, move, points: in place of [base] for that character
+igor punch          3   # the rifle (his high kick is a knee)
+igor crouch punch   3
+igor sweep          3
+miguel high kick    5   # the sword: his lunge ...
+miguel spin kick    6
+miguel flying kick  5   # ... and his jumping thrust
+miguel flying spin  6
+
+[strength]              # percent: the hold (or the button: CONTROLS 2 BUTTONS)
+light           50
+medium          100
+strong          150
+
+[character]             # percent: the attacker's own strength, human or computer
+kwon            100
+igor            90      # (his rifle hits harder: [override])
+shepski         90
+maria           85
+helga           120     # after Merkeva and Brutus, ahead of Hans (user)
+miguel          85      # weak, but his sword hits hard ([override])
+brutus          125
+hans            115
+franz           80      # a drunkard: among the weakest, hence the bottles (user)
+sagan           100
+merkeva         125
+
+[toughness]             # percent: the damage a character takes (DIFFICULTY BALANCED; user): more, a
+                        # shorter life behind the same bar (47 points x 100 / this), as later games
+                        # gave the small ones less health and the big ones more
+kwon            100
+igor            100
+shepski         130     # a dog
+maria           105
+helga           100
+miguel          110
+brutus          80      # 600 kg
+hans            90
+franz           110
+sagan           100
+merkeva         95
+
+[jump]                  # the remaster, GAMEPLAY ENHANCED (user: heavier, shorter jumps for the bulky
+                        # fighters; Shepski long and low): height (percent of today's 32 px straight,
+                        # 64 forward / back), updates going up (as many down; today 7), walk steps an
+                        # update forward / back (today 1), and 1 if the jump attack is a dive (it leaves
+                        # the arc: on forward and down fast, its picture held until the landing, then a
+                        # recovery; src/jumps.i), 2 if an elbow drop (straight down, a long recovery,
+                        # a crouching block stops it too). Only for those who can jump there (content/frames.txt
+                        # gives the others a jump picture)
+kwon            100 7 1 0
+igor            100 7 1 0
+shepski         80  6 2 1   # long, little air time (user: not too high or fast); his bite a dive
+maria           100 7 1 0
+helga           70  6 1 0   # heavy, not high (user)
+miguel          100 7 1 0
+brutus          100 7 1 0   # (does not jump: his charge)
+hans            80  7 1 2   # his attack an elbow drop: straight down (user 2026-11-06; jumps.i kind 2)
+franz           90  7 1 0
+sagan           100 7 1 0
+merkeva         90  7 1 0   # agile for his size (user)
+
+[no spin]               # the remaster, GAMEPLAY ENHANCED: no spinning attacks (spin kick, spin sweep,
+                        # spinning jump attack) for these (user: Tiertex's stand-in for moves they could
+                        # not add; Helga's back + fire is her lasso's end, src/helga.i)
+helga
+
+[no move]               # the remaster, GAMEPLAY ENHANCED: a character and a move ([base]) it no longer has
+shepski crouch punch    # (user: his paw lunge is his punch now, standing)
+maria spin sweep        # (user 2026-10-31: down + back + fire nothing; her hip check takes its id, maria.i)
+sagan jump kick         # (he had no picture for it; frame 3 his run's second stride: sagan.i)
+hans spin sweep         # (2026-11-06: his sweep's picture the shoulder ram; spinning, it would be the ram turned)
+
+[remaster]              # the remaster's own (GAMEPLAY ENHANCED): character, "character" or "toughness", the
+                        # percent in place of [character] / [toughness]; character, "temperament", its three
+                        # in place of [temperament]'s; or character, move, its points in
+                        # place of [override] / [base]; or "all", a move, its points in place of [base]
+                        # (a character's [override] still his) (the other builds keep theirs)
+all crouch punch 3      # (user 2026-11-08: the crouching punch worth it, chosen more; model 2 -> 3)
+brutus character 120    # (user: jumpers are hit in the air by anything now; he gained the most)
+brutus toughness 90
+igor sweep 2            # (user 2026-11-03: his rifle's override 3 dropped for the sweep; his spin sweep 3)
+igor character 92       # (user 2026-11-13: 27.6%, Kwon 95% against him: a grid of 90-95 by 95-100, model
+igor toughness 97       # 36.4%; Kwon still 62-38, Shepski 18-82; 95 / 95 47.0% but Shepski hopeless)
+sagan spin sweep 4      # (user 2026-11-05: his overhead, the spin sweep's move: 3 -> 4; 5 too strong)
+sagan toughness 88      # (user 2026-11-10: his run's overhead the jump kick's move, 3: 53.5 -> 42.2%; raised
+                        # without more damage: 53.8%)
+franz toughness 92      # (user 2026-11-10: with the AI's jump-in block, 30.5%: his drunkard's blows kept, a
+                        # drunk who feels little: 52.0%)
+helga character 119     # (user 2026-11-27: below Brutus's 120, above Hans's 118: 62.8 -> 62.4%)
+helga toughness 99      # (user 2026-11-26: the model's lasso a move as the game's, she 57.4%, Kwon 11, Franz
+                        # 22; 99: 62.3%, Kwon 46, Franz 21; 98 61.5 (Franz 15), 97 67.7 (none under 46))
+hans jump kick 2        # (user 2026-11-06: his elbow drop, whichever way he jumps: full damage by the
+hans flying kick 2      # press, its base lower; model at 3 / 3 / 4: 63%)
+hans flying spin 2
+hans character 118      # (user 2026-11-13: 24.8% the weakest; no stronger than Brutus, Merkeva, his toughness
+                        # kept 90; with his elbow drop's recovery 12 -> 10 updates, jumps.i: model 45.9%;
+                        # user 2026-11-27: Brutus, then Helga, then Hans: 120 -> 118, Helga 119: 40.9 -> 42.2%)
+maria character 95      # (user 2026-11-07: her weakness systemic, model/move_stats.py; 85 -> 95: 42.8 -> 53.0%,
+                        # Hans 0 -> 14; her side kick 8 px shorter, its crouch kept)
+miguel crouch punch 5   # (user 2026-11-08: his crouching thrust, his answer to Merkeva: 3 -> 5, his cape's
+                        # blinding 8 ticks; model 58.0%, Merkeva 4 -> 15)
+miguel character 72     # (user 2026-11-09: the blinding 25 updates, a player's to use: 85 -> 72; model
+                        # 55.6%; 75 62.6, 70 52.5, a sword blow's point more 66-70)
+merkeva charge 7        # (user 2026-11-07: top tier; his missile's points, the charge's: Brutus keeps 5; model
+                        # 44% -> 57%, with his AI scoring it by its motion; his toughness 85 did as much)
+shepski high kick 4     # (user 2026-11-12: his lunge-bite, forward + fire, the high kick's id: the spin kick's
+                        # points, as the model's trial F)
+shepski temperament 240 30 60   # (user 2026-11-12: more aggression, his variety kept: 170 -> 240, 31.3 -> 36.9%
+                        # (model/temper_sweep.py); 400 49%, its mix the same (model/ai_mix.py: he attacks 96%
+                        # of the time at 170 already) but Kwon 0 of 200 against him (a loop): not taken)
+igor spin kick 5        # (user 2026-11-27, the balance pass: 4 -> 5, the AI picks it more; his hip throw deals
+                        # its points at medium, so the throw too; model v Franz 10 -> 35, v Helga 14 -> 40)
+miguel toughness 99     # (user 2026-11-27, the balance pass: [toughness] 110 -> 99, Kwon's strong high kick 5 ->
+                        # 4 on him; model v Kwon 12 -> 48, v Sagan 15 -> 28; Hans v Miguel 14 -> 8)
+merkeva toughness 93    # (user 2026-11-27, the balance pass: [toughness] 95; v Brutus 16 -> 26)
+shepski toughness 122   # (user 2026-11-27, the balance pass: [toughness] 130; Igor's medium spin sweep 4 -> 3 on
+                        # him; v Igor 16 -> 32)
+franz punch 3           # (user 2026-11-27, the balance pass: his towel snap, base 2; v Merkeva 18 -> 26, v Sagan
+                        # 3 -> 18)
+
+[temperament]           # the new AI's (DIFFICULTY BALANCED): aggression, caution (percent: how much
+                        # attacking and closing in are worth; how much the risk of being punished and
+                        # stepping back count), desperation (percent, - to +: near losing, below a third
+                        # of its energy and more so on the round that would lose the fight, aggression
+                        # rises by it and caution falls by it; negative: the other way)
+kwon            100 100  30
+igor            100 100  20 # a soldier: by the book
+shepski         170  30  60 # a rabid dog (user: very aggressive)
+maria           100 100  30
+helga           110  90  40
+miguel          100 110  20 # a matador: lets them come
+brutus          140  60  60 # a bull
+hans            110  90  40
+franz            80 130 -30 # a drunkard who keeps his distance (the bottles): warier still
+sagan           100 100  30
+merkeva         110  90  40
+
+[balanced]              # percent: the computer's hits, by the opponent's place 1 .. 10 (story, gauntlet)
+computer        100  125  150  175  200  225  250  275  300  330
+remaster        100  113  126  139  152  165  178  191  204  220   # (the remaster's: user 2026-11-10, at most
+                                                                # 220%: the rise above 100 x 120 / 230)

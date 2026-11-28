@@ -1,0 +1,57 @@
+# macOS / Python
+.DS_Store
+__pycache__/
+.venv/
+
+# Build outputs (re/build.py)
+re/build/
+
+# Tools you build yourself (tools/README.md)
+/tools/src/
+/tools/bin/
+
+# Your originals: never commit them
+/originals/
+*.adf
+*.ipf
+*.stx
+*.st
+*.lha
+
+# What release/prepare.py takes from your originals or makes from them
+re/orig_game_0800.bin
+re/src/hkm.s
+re/src/data/
+re/assets/sheets/
+re/assets/fixed/
+re/boot/logo.bin
+re/boot/logo_box.bin
+re/boot/logo_box.i
+bootlogo.*
+re/assets/frames_new/fx/cue_*.png
+!re/assets/frames_new/fx/cue_*.patch.png
+re/assets/frames_new/fx/cues.png
+re/assets/frames_new/franz/props/bottle*.png
+re/assets/frames_new/franz/point.png
+re/assets/kit/title/title_amiga.png
+re/assets/kit/title/title_st.png
+re/assets/music/
+re/orig_st_game.prg
+
+# What build.py generates
+re/assets/sheets_remaster/
+re/src/bios.i
+re/src/disclaimer.i
+re/src/defeats.i
+re/src/defeats_av.i
+re/src/quotes_av.i
+re/src/preload_tab.i
+re/src/fx_cue.i
+re/src/moves.i
+re/src/flags.i
+re/src/credits.i
+re/src/dz_table.i
+re/src/quotes.i
+
+# Atari ST TOS images, if you add some to test with (Atari's: never commit them)
+*.img
