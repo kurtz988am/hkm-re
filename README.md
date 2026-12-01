@@ -174,6 +174,14 @@ plays with a joystick in port 2 or the keyboard (the cursor keys, Right Alt to f
 button); player 2, in versus, with W A S D, Left Alt and Left Shift, or a joystick in port 1. The OPTIONS
 menu's CONTROLS set one or two fire buttons; with two, each fighter's moves are shared out between them.
 
+The game saves its high scores to its disk, and an emulator may keep that written disk apart from your image
+file: FS-UAE, unless told otherwise, keeps it in its save states folder (`Save States/<configuration>/`, under
+the image's name) and from then on loads that copy whenever the configuration inserts an image of the same name,
+even a newly built one. After a rebuild, if you see an older version, delete that copy (or give the new image
+another name). With `writable_floppy_images = 1` in the configuration, FS-UAE writes into the image itself and
+keeps no copy, but delete any old copy first: FS-UAE would otherwise load it and save it over your new image.
+The image's SHA-1 then changes as you play, which is expected.
+
 ## Playing on an Atari ST
 
 `hkm_remaster.st` is a 720 KB disk (80 tracks, 2 sides, 9 sectors): a double-sided drive is needed. It boots
